@@ -18,10 +18,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     private var retryButton: NSButton!
     private var copyButton: NSButton!
     private var cancelButton: NSButton!
+    private var globalHotKey: GlobalHotKey?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         buildMenu()
         buildWindow()
+        registerGlobalHotKey()
         showWindow()
         if let index = CommandLine.arguments.firstIndex(of: "--open-image"), CommandLine.arguments.count > index + 1 {
             openImage(URL(fileURLWithPath: CommandLine.arguments[index + 1]))
@@ -30,6 +32,20 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
            let source = CGImageSourceCreateWithURL(URL(fileURLWithPath: path) as CFURL, nil),
            let image = CGImageSourceCreateImageAtIndex(source, 0, nil) {
             previewOverlay(image)
+        }
+    }
+
+    private func registerGlobalHotKey() {
+        let hotKey = GlobalHotKey { [weak self] in self?.beginCapture() }
+        let result = hotKey.register()
+        if result == 0 {
+            globalHotKey = hotKey
+            captureButton.toolTip = "전역 단축키: " + GlobalHotKey.displayName
+            statusItem.menu?.items.first?.title = "영역 번역…  " + GlobalHotKey.displayName
+        } else {
+            status.stringValue = GlobalHotKey.displayName + " 전역 단축키를 등록하지 못했어. 메뉴 막대의 영역 번역은 계속 쓸 수 있어."
+            captureButton.toolTip = status.stringValue
+            NSLog("Hankan: global shortcut registration failed (%d)", result)
         }
     }
 
@@ -244,6 +260,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
                 let displays = try await ScreenCapture.freeze()
                 try Task.checkCancellation()
                 guard runID == id else { return }
+                if NSApp.isHidden { NSApp.unhideWithoutActivation() }
                 for display in displays {
                     let view = SelectionView(image: display.image, frame: NSRect(origin: .zero, size: display.screen.frame.size))
                     let overlay = SelectionWindow(contentRect: display.screen.frame, styleMask: [.borderless], backing: .buffered, defer: false)
@@ -415,7 +432,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         // A frozen window must not remain over another app after Cmd-Tab or a click on a second display.
         if !overlayWindows.isEmpty { finishOverlay() }
     }
-    func applicationWillTerminate(_ notification: Notification) { job?.cancel(); clearOverlays() }
+    func applicationWillTerminate(_ notification: Notification) {
+        globalHotKey?.unregister()
+        job?.cancel()
+        clearOverlays()
+    }
     func windowShouldClose(_ sender: NSWindow) -> Bool {
         runID = UUID()
         job?.cancel()

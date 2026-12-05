@@ -10,7 +10,7 @@ if [[ "${SCREEN_TRANSLATE_PREVIEW:-0}" == "1" ]]; then
 fi
 xcrun swiftc -swift-version 5 -O -target arm64-apple-macosx14.0 \
   -module-cache-path "$CACHE" \
-  -framework AppKit -framework Vision -framework ScreenCaptureKit -framework ImageIO -framework NaturalLanguage \
+  -framework AppKit -framework Vision -framework ScreenCaptureKit -framework ImageIO -framework NaturalLanguage -framework Carbon \
   Sources/*.swift \
   -o "$APP/Contents/MacOS/ScreenTranslate"
 /usr/bin/codesign --force --deep --sign - "$APP"
