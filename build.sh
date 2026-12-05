@@ -8,9 +8,13 @@ cp Resources/Info.plist "$APP/Contents/Info.plist"
 if [[ "${SCREEN_TRANSLATE_PREVIEW:-0}" == "1" ]]; then
   /usr/libexec/PlistBuddy -c 'Set :CFBundleIdentifier local.geumcha.screen-translate.preview' "$APP/Contents/Info.plist"
 fi
-xcrun swiftc -swift-version 5 -O -target arm64-apple-macosx14.0 \
+FLAGS=()
+if [[ "${SCREEN_TRANSLATE_DIAGNOSTICS:-0}" == "1" ]]; then
+  FLAGS+=(-D HANKAN_DIAGNOSTICS)
+fi
+xcrun swiftc "${FLAGS[@]}" -swift-version 5 -O -target arm64-apple-macosx15.0 \
   -module-cache-path "$CACHE" \
-  -framework AppKit -framework Vision -framework ScreenCaptureKit -framework ImageIO -framework NaturalLanguage -framework Carbon \
+  -framework AppKit -framework Vision -framework ScreenCaptureKit -framework ImageIO -framework NaturalLanguage -framework Carbon -framework SwiftUI -framework Translation \
   Sources/*.swift \
   -o "$APP/Contents/MacOS/ScreenTranslate"
 /usr/bin/codesign --force --deep --sign - "$APP"

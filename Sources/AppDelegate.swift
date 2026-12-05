@@ -19,17 +19,25 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     private var copyButton: NSButton!
     private var cancelButton: NSButton!
     private var globalHotKey: GlobalHotKey?
+    private var currentAnalysis: OverlayAnalysis?
+    private var currentResults: TranslationResults?
+    private var currentSettings = TranslationSettings.load()
+    private var preparingLanguages = false
+    private var resumeOverlayOnActivation = false
 
     func applicationDidFinishLaunching(_ notification: Notification) {
+        if NSClassFromString("XCTestCase") != nil || ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil { return }
         buildMenu()
         buildWindow()
-        registerGlobalHotKey()
+        if !CommandLine.arguments.contains("--no-global-hotkey") {
+            registerGlobalHotKey()
+        }
         showWindow()
         if let index = CommandLine.arguments.firstIndex(of: "--open-image"), CommandLine.arguments.count > index + 1 {
             openImage(URL(fileURLWithPath: CommandLine.arguments[index + 1]))
         }
-        if let path = argument("--preview-overlay"),
-           let source = CGImageSourceCreateWithURL(URL(fileURLWithPath: path) as CFURL, nil),
+        if let index = CommandLine.arguments.firstIndex(of: "--preview-overlay"), CommandLine.arguments.count > index + 1,
+           let source = CGImageSourceCreateWithURL(URL(fileURLWithPath: CommandLine.arguments[index + 1]) as CFURL, nil),
            let image = CGImageSourceCreateImageAtIndex(source, 0, nil) {
             previewOverlay(image)
         }
@@ -153,7 +161,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         captureButton = button("영역 번역", action: #selector(beginCapture))
         captureButton.contentTintColor = .systemTeal
         fileButton = button("이미지 열기…", action: #selector(chooseImage))
-        retryButton = button("원문 다시 번역", action: #selector(retranslate))
+        retryButton = button("로컬 AI 재번역", action: #selector(retranslate))
         copyButton = button("번역 복사", action: #selector(copyTranslation))
         cancelButton = button("중지", action: #selector(cancelWork))
         cancelButton.isHidden = true
@@ -168,7 +176,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         preview.toolTip = "선택한 화면 조각"
         preview.translatesAutoresizingMaskIntoConstraints = false
         preview.heightAnchor.constraint(equalToConstant: 155).isActive = true
-        let panes = NSStackView(views: [textPane(title: "인식한 원문", detail: "잘못 읽은 글자는 직접 고칠 수 있어.", textView: original, editable: true),
+        let panes = NSStackView(views: [textPane(title: "인식한 원문", detail: "전체 원문을 복사하거나 고친 뒤 로컬 AI로 다시 번역할 수 있어.", textView: original, editable: true),
                                         textPane(title: "\(targetName) 번역", detail: "이 Mac에서 번역한 결과", textView: translated, editable: false)])
         panes.orientation = .horizontal
         panes.distribution = .fillEqually
@@ -216,7 +224,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         captureButton.isEnabled = !active
         fileButton.isEnabled = !active
         retryButton.isEnabled = !active && !original.string.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-        original.isEditable = !active
+        original.isEditable = !active && overlayWindows.isEmpty
         copyButton.isEnabled = !active && !translated.string.isEmpty
         cancelButton.isHidden = !active
         active ? progress.startAnimation(nil) : progress.stopAnimation(nil)
@@ -224,6 +232,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     }
 
     private func clearOverlays() {
+        preparingLanguages = false
+        resumeOverlayOnActivation = false
         for overlay in overlayWindows {
             (overlay.contentView as? OverlayResultView)?.dispose()
             overlay.orderOut(nil)
@@ -311,40 +321,89 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         original.string = ""
         translated.string = ""
         busy(true, message: "화면 위에 번역하고 있어…")
-        let start = Date()
+        currentAnalysis = nil
+        currentResults = nil
+        currentSettings = settings
+        view.onLocalAI = { [weak self] in self?.retranslate() }
+        view.appleEngine.onPreparationChanged = { [weak self, weak overlay] preparing in
+            guard let self, self.runID == id else { return }
+            self.preparingLanguages = preparing
+            // System language sheets must not be obscured by a screenSaver-level window.
+            overlay?.level = preparing ? .normal : .screenSaver
+            if !preparing && !NSApp.isActive {
+                overlay?.orderOut(nil)
+                self.resumeOverlayOnActivation = true
+            }
+        }
         job = Task {
             do {
                 let analysis = try await OCRWorker.shared.analyzeOverlay(selectedImage, targetLanguage: settings.targetLanguage)
                 try Task.checkCancellation()
                 guard runID == id else { return }
+                currentAnalysis = analysis
+                currentResults = TranslationResults(document: analysis.document, translatedBlockIDs: Set(analysis.paragraphs.map(\.id)))
+                original.string = analysis.document.text
+                view.setSource(analysis.document.text)
                 guard !analysis.paragraphs.isEmpty else {
-                    view.setStatus("번역할 다른 언어의 본문을 찾지 못했어 · Esc 닫기")
-                    busy(false, message: "이미 \(settings.targetLanguage.displayName)인 글과 숫자·계정명은 유지해. 작은 글자나 불명확한 언어는 영역을 조정해서 다시 시도해줘.")
+                    view.setStatus("번역할 문단이 없어. 인식한 원문은 복사할 수 있어 · Esc 닫기")
+                    busy(false, message: "같은 언어·판별이 불확실한 글은 원문을 유지해.")
                     return
                 }
-                original.string = analysis.paragraphs.map(\.source).joined(separator: "\n\n")
-                var completed: [OverlayTranslation] = []
-                for (index, paragraph) in analysis.paragraphs.enumerated() {
-                    try Task.checkCancellation()
-                    view.setStatus("\(paragraph.sourceLanguage.displayName) → \(settings.targetLanguage.displayName) · \(index + 1)/\(analysis.paragraphs.count)")
-                    let text = try await TranslationCore.translate(paragraph.source, sourceLanguage: paragraph.sourceLanguage, settings: settings)
-                    try Task.checkCancellation()
-                    guard runID == id else { return }
-                    completed.append(OverlayTranslation(paragraph: paragraph, text: text))
-                    view.setTranslations(completed)
-                    translated.string = completed.map(\.text).joined(separator: "\n\n")
-                }
-                let message = String(format: "자동 → %@ · %d문단 · %.1f초", settings.targetLanguage.displayName, completed.count, Date().timeIntervalSince(start))
-                view.setStatus(message)
-                busy(false, message: message)
+                await translateAnalysis(analysis, engine: view.appleEngine, localAI: false, view: view, run: id)
             } catch is CancellationError { }
             catch {
                 guard runID == id else { return }
-                // Successful paragraphs stay visible; untranslated ones retain their original pixels.
-                view.setStatus(error.localizedDescription + " · Esc 닫기")
-                busy(false, message: error.localizedDescription)
+                view.setStatus("글자를 읽지 못했어 · Esc 닫기")
+                busy(false, message: "영역을 조정해서 다시 시도해줘.")
             }
         }
+    }
+
+    private func translateAnalysis(_ analysis: OverlayAnalysis, engine: any TranslationEngine,
+                                   localAI: Bool, view: OverlayResultView?, run: UUID) async {
+        guard let version = currentResults?.begin() else { return }
+        var failures = 0
+        var lastFailure = ""
+        view?.setLocalAIEnabled(false)
+        for paragraph in analysis.paragraphs {
+            do {
+                try Task.checkCancellation()
+                let text = try await engine.translate(paragraph.source, from: paragraph.sourceLanguage,
+                                                      to: currentSettings.targetLanguage)
+                try Task.checkCancellation()
+                guard runID == run else { return }
+                guard currentResults?.accept(text, blockID: paragraph.id, version: version, localAI: localAI) == true else { return }
+                let values = analysis.paragraphs.compactMap { paragraph -> OverlayTranslation? in
+                    guard let text = currentResults?.text(for: paragraph.id) else { return nil }
+                    return OverlayTranslation(paragraph: paragraph, text: text)
+                }
+                view?.setTranslations(values)
+                translated.string = values.map(\.text).joined(separator: "\n\n")
+            } catch is CancellationError {
+                guard runID == run else { return }
+                busy(false, message: "번역을 중지했어. 원문과 완료된 결과는 유지해.")
+                view?.setStatus(status.stringValue)
+                view?.setLocalAIEnabled(true)
+                return
+            } catch {
+                guard runID == run else { return }
+                failures += 1
+                // Only known app errors have user-facing messages; never surface response bodies.
+                lastFailure = (error as? AppleEngineError)?.errorDescription ?? "로컬 번역을 완료하지 못했어. 연결과 TranslateGemma 모델 설정을 확인해줘."
+                if let appleError = error as? AppleEngineError {
+                    switch appleError {
+                    case .declined, .preparationFailed: break
+                    default: continue
+                    }
+                    break
+                }
+            }
+        }
+        guard runID == run else { return }
+        let message = failures == 0 ? "번역 완료 · 원문 복사 가능 · Esc 닫기" : lastFailure + " 완료된 결과는 유지해."
+        busy(false, message: message)
+        view?.setStatus(message)
+        view?.setLocalAIEnabled(true)
     }
 
     private func previewOverlay(_ image: CGImage) {
@@ -399,23 +458,28 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         previewOverlay(image)
     }
     @objc func retranslate() {
-        let source = original.string.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !source.isEmpty else { return }
+        guard var analysis = currentAnalysis else { return }
+        if original.string != analysis.document.text {
+            analysis = OverlayLayout.editedText(original.string, targetLanguage: currentSettings.targetLanguage)
+            currentAnalysis = analysis
+            currentResults = TranslationResults(document: analysis.document, translatedBlockIDs: Set(analysis.paragraphs.map(\.id)))
+            // Results for the previous source must not be presented as translations of the edit.
+            translated.string = ""
+        }
+        guard !analysis.paragraphs.isEmpty else {
+            busy(false, message: "번역 대상이 없어. 수정한 원문은 복사할 수 있어.")
+            return
+        }
         job?.cancel()
         runID = UUID()
         let id = runID
-        translated.string = ""
-        busy(true, message: "수정한 원문을 번역하고 있어…")
-        let start = Date()
+        preparingLanguages = false
+        let view = overlayWindows.first?.contentView as? OverlayResultView
+        view?.appleEngine.cancel()
+        busy(true, message: "로컬 AI로 다시 번역 중… 기본 결과는 유지해.")
+        let engine = OMLXTranslationEngine(settings: currentSettings)
         job = Task {
-            do {
-                let text = try await TranslationCore.translate(source)
-                try Task.checkCancellation()
-                guard runID == id else { return }
-                translated.string = text
-                busy(false, message: String(format: "번역 완료 · %.1f초", Date().timeIntervalSince(start)))
-            } catch is CancellationError { }
-            catch { if runID == id { busy(false, message: error.localizedDescription) } }
+            await translateAnalysis(analysis, engine: engine, localAI: true, view: view, run: id)
         }
     }
     @objc func copyTranslation() {
@@ -425,12 +489,24 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         status.stringValue = "번역을 복사했어."
     }
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
+        guard window != nil else { return false }
         showWindow()
         return true
     }
     func applicationDidResignActive(_ notification: Notification) {
         // A frozen window must not remain over another app after Cmd-Tab or a click on a second display.
-        if !overlayWindows.isEmpty { finishOverlay() }
+        if !overlayWindows.isEmpty {
+            if preparingLanguages {
+                // Keep the mounted SwiftUI host alive; remove the frozen screen from view.
+                overlayWindows.forEach { $0.orderOut(nil) }
+                resumeOverlayOnActivation = true
+            } else { finishOverlay() }
+        }
+    }
+    func applicationDidBecomeActive(_ notification: Notification) {
+        guard resumeOverlayOnActivation else { return }
+        resumeOverlayOnActivation = false
+        overlayWindows.first?.makeKeyAndOrderFront(nil)
     }
     func applicationWillTerminate(_ notification: Notification) {
         globalHotKey?.unregister()

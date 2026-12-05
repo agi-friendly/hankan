@@ -15,9 +15,23 @@ struct OverlayParagraph {
 struct OverlayAnalysis {
     let paragraphs: [OverlayParagraph]
     let recognizedLineCount: Int
+    let document: RecognizedDocument
 }
 
 enum OverlayLayout {
+    /// Edited text has no trustworthy image coordinates; it is translated in the result window only.
+    static func editedText(_ text: String, targetLanguage: TranslationLanguage) -> OverlayAnalysis {
+        let lines = text.components(separatedBy: "\n")
+        let document = RecognizedDocument(version: UUID(), blocks: lines.enumerated().map {
+            RecognizedBlock(id: $0.offset, source: $0.element, bounds: .zero)
+        })
+        let paragraphs = lines.enumerated().compactMap { index, source -> OverlayParagraph? in
+            guard !isMetadata(source), let language = TranslationEligibility.sourceLanguage(for: source, target: targetLanguage) else { return nil }
+            return OverlayParagraph(id: index, source: source, sourceLanguage: language, bounds: .zero, lineBounds: [])
+        }
+        return OverlayAnalysis(paragraphs: paragraphs, recognizedLineCount: lines.count, document: document)
+    }
+
     private struct Line {
         let text: String
         let box: CGRect
@@ -50,6 +64,15 @@ enum OverlayLayout {
             return Line(text: text, box: box, confidence: candidate.confidence, angle: angle)
         }
 
+        // Preserve every recognized string BEFORE translation eligibility filtering.
+        let sourceLines = lines.sorted {
+            abs($0.box.minY - $1.box.minY) > min($0.box.height, $1.box.height) * 0.4
+                ? $0.box.minY < $1.box.minY : $0.box.minX < $1.box.minX
+        }
+        let document = RecognizedDocument(version: UUID(), blocks: sourceLines.enumerated().map {
+            RecognizedBlock(id: $0.offset, source: $0.element.text, bounds: $0.element.box)
+        })
+
         // X usually places the author's name and handle in separate OCR boxes.
         // A handle/timestamp marks only its nearby row, not the comment underneath.
         let metadata = lines.filter { isMetadata($0.text) }
@@ -81,12 +104,12 @@ enum OverlayLayout {
         var paragraphs: [OverlayParagraph] = []
         for group in ordered {
             let text = group.map(\.text).joined(separator: " ")
-            guard let language = LanguageDetection.detect(text), language != targetLanguage else { continue }
+            guard let language = TranslationEligibility.sourceLanguage(for: text, target: targetLanguage) else { continue }
             let bounds = group.dropFirst().reduce(group[0].box) { $0.union($1.box) }
             paragraphs.append(OverlayParagraph(id: paragraphs.count, source: text, sourceLanguage: language,
                                                bounds: bounds, lineBounds: group.map(\.box)))
         }
-        return OverlayAnalysis(paragraphs: paragraphs, recognizedLineCount: lines.count)
+        return OverlayAnalysis(paragraphs: paragraphs, recognizedLineCount: lines.count, document: document)
     }
 
     private static func mergeAdjacentFragments(_ input: [Line]) -> [Line] {

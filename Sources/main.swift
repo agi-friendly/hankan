@@ -6,6 +6,7 @@ func argument(_ name: String) -> String? {
     return CommandLine.arguments[i + 1]
 }
 
+#if HANKAN_DIAGNOSTICS
 if let path = argument("--test-overlay") {
     Task.detached {
         do {
@@ -85,6 +86,13 @@ if let path = argument("--test-overlay") {
     }
     dispatchMain()
 } else {
+    runApplication()
+}
+#else
+runApplication()
+#endif
+
+func runApplication() {
     MainActor.assumeIsolated {
         let app = NSApplication.shared
         app.setActivationPolicy(.regular)

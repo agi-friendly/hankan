@@ -1,4 +1,5 @@
 import AppKit
+import SwiftUI
 
 @MainActor
 final class OverlayResultView: NSView {
@@ -17,6 +18,26 @@ final class OverlayResultView: NSView {
     private var popover: NSPopover?
     private var keyMonitor: Any?
     var onClose: (() -> Void)?
+    var onLocalAI: (() -> Void)?
+    let appleEngine = AppleTranslationEngine()
+    private var appleHost: NSView?
+    private var sourceText = ""
+    private let sourceButton = NSButton(title: "원문 복사", target: nil, action: nil)
+    private let localButton = NSButton(title: "로컬 AI 재번역", target: nil, action: nil)
+    private let actions = NSStackView()
+
+    func setSource(_ text: String) {
+        sourceText = text
+        sourceButton.isEnabled = !text.isEmpty
+    }
+    func setLocalAIEnabled(_ enabled: Bool) { localButton.isEnabled = enabled }
+    @objc private func copySource() {
+        guard !sourceText.isEmpty else { return }
+        NSPasteboard.general.clearContents()
+        NSPasteboard.general.setString(sourceText, forType: .string)
+    }
+    @objc private func localAI() { onLocalAI?() }
+
     override var isFlipped: Bool { true }
     override var acceptsFirstResponder: Bool { true }
     override func acceptsFirstMouse(for event: NSEvent?) -> Bool { true }
@@ -45,6 +66,20 @@ final class OverlayResultView: NSView {
         }
         for control in [statusLabel, toggleButton, closeButton] { toolbar.addSubview(control) }
         addSubview(toolbar)
+        sourceButton.title = "원문 복사"
+        sourceButton.target = self
+        sourceButton.action = #selector(copySource)
+        sourceButton.isEnabled = false
+        localButton.target = self
+        localButton.action = #selector(localAI)
+        localButton.isEnabled = false
+        actions.addArrangedSubview(sourceButton)
+        actions.addArrangedSubview(localButton)
+        actions.spacing = 12
+        addSubview(actions)
+        let host = NSHostingView(rootView: AppleTranslationHost(engine: appleEngine).preferredColorScheme(.dark))
+        addSubview(host)
+        appleHost = host
         toolTip = "번역된 문단을 누르면 원문과 전체 번역을 볼 수 있어. Space 원문 전환 · Esc 닫기"
     }
     required init?(coder: NSCoder) { fatalError("init(coder:) has not been implemented") }
@@ -64,6 +99,7 @@ final class OverlayResultView: NSView {
         }
     }
     func dispose() {
+        appleEngine.cancel()
         if let monitor = keyMonitor { NSEvent.removeMonitor(monitor); keyMonitor = nil }
         popover?.close()
         popover = nil
@@ -73,7 +109,7 @@ final class OverlayResultView: NSView {
     override func layout() {
         super.layout()
         let width = min(640, bounds.width - 24)
-        let height: CGFloat = 52
+        let height: CGFloat = 136
         // Prefer free space outside the selected text so the controls do not cover its first paragraph.
         let topGap = selectedRect.minY
         let bottomGap = bounds.height - selectedRect.maxY
@@ -81,6 +117,8 @@ final class OverlayResultView: NSView {
             : bottomGap >= height + 20 ? min(bounds.height - height - 12, selectedRect.maxY + 12)
             : bounds.height - height - 12
         toolbar.frame = NSRect(x: (bounds.width - width) / 2, y: y, width: width, height: height)
+        actions.frame = NSRect(x: toolbar.frame.minX + 16, y: y + 48, width: width - 32, height: 32)
+        appleHost?.frame = NSRect(x: toolbar.frame.minX + 8, y: y + 86, width: width - 16, height: 42)
         let toggleWidth: CGFloat = 138
         let closeWidth: CGFloat = 94
         closeButton.frame = NSRect(x: width - closeWidth - 12, y: 12, width: closeWidth, height: 28)
