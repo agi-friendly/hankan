@@ -1,0 +1,119 @@
+{
+  "app_execution" : "not_run",
+  "background" : "#FFFFFF",
+  "blocks" : [
+    {
+      "actual_font_runs" : [
+        {
+          "font" : "AppleSDGothicNeo-Regular",
+          "glyph_count" : 7,
+          "missing_glyphs" : 0
+        },
+        {
+          "font" : "AppleSDGothicNeo-Regular",
+          "glyph_count" : 23,
+          "missing_glyphs" : 0
+        },
+        {
+          "font" : "AppleSDGothicNeo-Regular",
+          "glyph_count" : 11,
+          "missing_glyphs" : 0
+        },
+        {
+          "font" : "AppleSDGothicNeo-Regular",
+          "glyph_count" : 2,
+          "missing_glyphs" : 0
+        },
+        {
+          "font" : "AppleSDGothicNeo-Regular",
+          "glyph_count" : 10,
+          "missing_glyphs" : 0
+        },
+        {
+          "font" : "AppleSDGothicNeo-Regular",
+          "glyph_count" : 2,
+          "missing_glyphs" : 0
+        },
+        {
+          "font" : "AppleSDGothicNeo-Regular",
+          "glyph_count" : 4,
+          "missing_glyphs" : 0
+        }
+      ],
+      "bounds_px" : [
+        40,
+        40,
+        455.56799999999998,
+        67.600116729736328
+      ],
+      "copy_required" : true,
+      "expected_action" : "translate",
+      "font" : "AppleSDGothicNeo-Regular",
+      "font_size_px" : 24,
+      "id" : "ko1",
+      "if_language_pair_unsupported" : "exclude_translation_score; show_unsupported; retain_all_recognized_source_for_copy",
+      "ink_boxes_px" : [
+        [
+          42.064,
+          42.304043773651131,
+          451.17599999999993,
+          21.239999999999998
+        ],
+        [
+          40.600000000000001,
+          81.104102138519295,
+          430.488,
+          20.975999999999999
+        ]
+      ],
+      "line_boxes_px" : [
+        [
+          40,
+          40,
+          455.56799999999998,
+          28.800058364868164
+        ],
+        [
+          40,
+          78.800058364868164,
+          433.416,
+          28.800058364868164
+        ]
+      ],
+      "line_spacing_px" : 10,
+      "lines" : [
+        "Hankan 시험판 2.4는 파일을 삭제하지 않습니다.",
+        "처리 시간은 250 ms이며 용량은 16 GB입니다."
+      ],
+      "meaning_checks" : [
+        "파일을 삭제하지 않는다는 부정 유지",
+        "2.4, 250 ms, 16 GB, Hankan 유지"
+      ],
+      "source_language" : "ko",
+      "source_text" : "Hankan 시험판 2.4는 파일을 삭제하지 않습니다.\n처리 시간은 250 ms이며 용량은 16 GB입니다.",
+      "target_behavior_if_same_language" : "preserve_and_copy",
+      "x" : 40,
+      "y" : 40
+    }
+  ],
+  "controls" : {
+    "download_declined" : "copy available; no repeated prompt loop",
+    "engine_failure" : "copy available; local AI failure retains Apple result",
+    "same_language_target" : "rerun monolingual images with target equal to source; preserve all"
+  },
+  "default_target_language" : "en",
+  "expectation" : "expectations/01_ko.json",
+  "foreground" : "#14202B",
+  "height" : 500,
+  "id" : "01_ko",
+  "image" : "images/01_ko.png",
+  "reading_order" : [
+    "ko1"
+  ],
+  "source_text" : "Hankan 시험판 2.4는 파일을 삭제하지 않습니다.\n처리 시간은 250 ms이며 용량은 16 GB입니다.",
+  "tags" : [
+    "monolingual",
+    "same_language_control"
+  ],
+  "width" : 1100
+}

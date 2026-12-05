@@ -45,6 +45,10 @@ struct CLTTests {
         await tests.testAppleUnsupportedDoesNotStartHost()
         try await tests.testMountedHostOrderOutAndDisposal()
         tests.testEditedSourceCreatesNewDocumentWithoutInventingCoordinates()
-        print("PASS: 9 synthetic checks (CLT assertion runner; not XCTest). No network or screen capture.")
+        let fixtures = RegressionFixtureTests()
+        try fixtures.testManifestImagesAndExpectationsLoadFromTestResources()
+        try fixtures.testSpeedFixtureHasExactlyTwelveEnglishParagraphs()
+        try fixtures.testInlineLinkPolicyAndFixedOverflowInputLoad()
+        print("PASS: 12 synthetic checks (CLT assertion runner; not XCTest). No network or screen capture.")
     }
 }

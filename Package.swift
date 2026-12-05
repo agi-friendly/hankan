@@ -8,7 +8,7 @@ let package = Package(
     products: [.library(name: "HankanKit", targets: ["HankanKit"])],
     targets: [
         .target(name: "HankanKit", path: "Sources", exclude: ["main.swift"]),
-        .testTarget(name: "HankanTests", dependencies: ["HankanKit"], path: "Tests")
+        .testTarget(name: "HankanTests", dependencies: ["HankanKit"], path: "Tests", resources: [.copy("Fixtures")])
     ],
     swiftLanguageModes: [.v5]
 )

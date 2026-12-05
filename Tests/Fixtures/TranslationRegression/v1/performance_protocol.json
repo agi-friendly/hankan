@@ -1,0 +1,53 @@
+{
+  "image": "images/16_speed_12.png",
+  "expectation": "expectations/16_speed_12.json",
+  "exact_paragraph_count": 12,
+  "language_pair": {
+    "source": "en",
+    "target": "ko"
+  },
+  "primary_comparison": {
+    "A": "Apple sequential / progressive display",
+    "B": "Apple batch / progressive display",
+    "fixed": [
+      "동일 이미지 SHA-256·원본 픽셀 크기",
+      "같은 macOS·앱 커밋·장치·전원/열 조건",
+      "같은 명시적 en→ko 언어쌍·설치 팩",
+      "같은 사용 가능한 Apple 전략; API 선택 불가 버전은 system-default 기록",
+      "동일 문단 12개·블록 ID·문장 분할·문자열",
+      "같은 번역 요청 텍스트, 결과 병합 및 원위치 렌더링",
+      "같은 표시 순서 정책: 원문 순서의 연속 완료 prefix만 표시",
+      "같은 OCR/그리기 경로·displayScale·창 크기"
+    ],
+    "batch_requirement": "batch 응답은 clientIdentifier 등으로 원문 블록에 매핑. 반환 순서를 OCR 순서라고 가정하지 않는다. B 구현은 이번 산출물에 없음.",
+    "eligibility": "두 조건에서 모두 12문단이 정확히 인식·번역 대상인지 먼저 확인. 누락·합침·실패 실행은 유효 속도 표본에서 제외하고 품질 회귀로 기록."
+  },
+  "timestamps": {
+    "t_selection_complete": "영역 드래그 mouseUp 또는 파일 열기 패널의 열기 확정. 입력 모드를 섞지 않음. 단조 시계 ms.",
+    "t_ocr_complete": "12문단·박스·원문이 준비됨",
+    "t_first_translation_visible": "번역된 첫 문단이 실제 화면에 그려진 시점. 로딩 문구·OCR 원문·API 응답 수신 시점 아님.",
+    "t_last_translation_visible": "12번째까지 모든 번역 결과가 실제 표시된 시점. 실패 실행은 latency 집계 제외."
+  },
+  "derived_ms": {
+    "ocr": "t_ocr_complete - t_selection_complete",
+    "first_end_to_end": "t_first_translation_visible - t_selection_complete",
+    "all_end_to_end": "t_last_translation_visible - t_selection_complete",
+    "first_after_ocr": "t_first_translation_visible - t_ocr_complete",
+    "all_after_ocr": "t_last_translation_visible - t_ocr_complete"
+  },
+  "cold_warm": {
+    "process_cold": "테스트에 동의한 별도 실행 세션의 첫 실행. 사용자 작업 앱/서버를 강제 종료하지 않는다. 시스템 모델 캐시가 cold라고 주장하지 않는다. 캐시 상태 unknown이면 명시.",
+    "system_cold": "정말 통제된 재부팅 등 조건이 있을 때만 별도 분류. 팩 삭제·캐시 강제 초기화를 요구하지 않는다.",
+    "warm": "같은 프로세스·설치 팩·언어쌍으로 1회 예열 후 측정. 예열은 집계 제외.",
+    "repetitions": "가능하면 조건별 cold 3회/warm 5회 이상. ABBA 또는 무작위 순서, 샘플 수·중앙값·범위·p95(충분한 표본 시) 기록. 표본이 적으면 p95 과해석 금지."
+  },
+  "separate_ux_experiment": {
+    "C": "Apple sequential / show all at once",
+    "D": "Apple batch / show all at once",
+    "rule": "primary A/B와 다른 표. first visible = last visible인 원자적 표시의 체감 지연을 progressive와 같은 실험으로 섞지 않는다."
+  },
+  "gemma": "품질 비교에는 같은 원문·언어쌍 사용. 속도는 별도 실험 표에 모델 ID·양자화·서버 버전·warm 상태 기록. Apple 배치 효과를 Gemma 차이로 설명하지 않는다.",
+  "measurement_precision": "앱 계측이 없으면 외부 관찰값이라는 사실과 시간 해상도를 기록. 수동 관찰을 정밀 단조 시계 측정처럼 보고하지 않는다.",
+  "implementation": "not_implemented",
+  "actual_measurements": "not_run"
+}

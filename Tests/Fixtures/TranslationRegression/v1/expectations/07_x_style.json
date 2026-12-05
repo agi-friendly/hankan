@@ -1,0 +1,346 @@
+{
+  "app_execution" : "not_run",
+  "background" : "#FFFFFF",
+  "blocks" : [
+    {
+      "actual_font_runs" : [
+        {
+          "font" : "Helvetica",
+          "glyph_count" : 16,
+          "missing_glyphs" : 0
+        }
+      ],
+      "bounds_px" : [
+        40,
+        35,
+        143.3583984375,
+        18
+      ],
+      "copy_required" : true,
+      "expected_action" : "preserve_identifier",
+      "font" : "Helvetica",
+      "font_size_px" : 18,
+      "id" : "handle_a",
+      "if_language_pair_unsupported" : "exclude_translation_score; show_unsupported; retain_all_recognized_source_for_copy",
+      "ink_boxes_px" : [
+        [
+          41.9775390625,
+          35.59765625,
+          140.994140625,
+          17.12109375
+        ]
+      ],
+      "line_boxes_px" : [
+        [
+          40,
+          35,
+          143.3583984375,
+          18
+        ]
+      ],
+      "line_spacing_px" : 10,
+      "lines" : [
+        "@synthetic_alpha"
+      ],
+      "meaning_checks" : [
+
+      ],
+      "source_language" : "en",
+      "source_text" : "@synthetic_alpha",
+      "target_behavior_if_same_language" : "preserve_and_copy",
+      "x" : 40,
+      "y" : 35
+    },
+    {
+      "actual_font_runs" : [
+        {
+          "font" : "Helvetica",
+          "glyph_count" : 51,
+          "missing_glyphs" : 0
+        }
+      ],
+      "bounds_px" : [
+        40,
+        75,
+        536.30859375,
+        24
+      ],
+      "copy_required" : true,
+      "expected_action" : "translate",
+      "font" : "Helvetica",
+      "font_size_px" : 24,
+      "id" : "post_a",
+      "if_language_pair_unsupported" : "exclude_translation_score; show_unsupported; retain_all_recognized_source_for_copy",
+      "ink_boxes_px" : [
+        [
+          40.38671875,
+          76.01953125,
+          533.75390625,
+          22.76953125
+        ]
+      ],
+      "line_boxes_px" : [
+        [
+          40,
+          75,
+          536.30859375,
+          24
+        ]
+      ],
+      "line_spacing_px" : 10,
+      "lines" : [
+        "The preview is not a backup. Keep the original file."
+      ],
+      "meaning_checks" : [
+        "미리보기는 백업이 아님",
+        "원본 유지"
+      ],
+      "source_language" : "en",
+      "source_text" : "The preview is not a backup. Keep the original file.",
+      "target_behavior_if_same_language" : "preserve_and_copy",
+      "x" : 40,
+      "y" : 75
+    },
+    {
+      "actual_font_runs" : [
+        {
+          "font" : "Helvetica",
+          "glyph_count" : 15,
+          "missing_glyphs" : 0
+        }
+      ],
+      "bounds_px" : [
+        40,
+        160,
+        134.349609375,
+        18
+      ],
+      "copy_required" : true,
+      "expected_action" : "preserve_identifier",
+      "font" : "Helvetica",
+      "font_size_px" : 18,
+      "id" : "handle_b",
+      "if_language_pair_unsupported" : "exclude_translation_score; show_unsupported; retain_all_recognized_source_for_copy",
+      "ink_boxes_px" : [
+        [
+          41.9775390625,
+          160.59765625,
+          131.9853515625,
+          17.12109375
+        ]
+      ],
+      "line_boxes_px" : [
+        [
+          40,
+          160,
+          134.349609375,
+          18
+        ]
+      ],
+      "line_spacing_px" : 10,
+      "lines" : [
+        "@synthetic_beta"
+      ],
+      "meaning_checks" : [
+
+      ],
+      "source_language" : "en",
+      "source_text" : "@synthetic_beta",
+      "target_behavior_if_same_language" : "preserve_and_copy",
+      "x" : 40,
+      "y" : 160
+    },
+    {
+      "actual_font_runs" : [
+        {
+          "font" : "Helvetica",
+          "glyph_count" : 48,
+          "missing_glyphs" : 0
+        },
+        {
+          "font" : "Helvetica",
+          "glyph_count" : 40,
+          "missing_glyphs" : 0
+        }
+      ],
+      "bounds_px" : [
+        40,
+        200,
+        539.00390625,
+        58
+      ],
+      "copy_required" : true,
+      "expected_action" : "translate",
+      "font" : "Helvetica",
+      "font_size_px" : 24,
+      "id" : "post_b",
+      "if_language_pair_unsupported" : "exclude_translation_score; show_unsupported; retain_all_recognized_source_for_copy",
+      "ink_boxes_px" : [
+        [
+          42.109375,
+          201.01953125,
+          534.7265625,
+          22.76953125
+        ],
+        [
+          40.609375,
+          235.20703125,
+          428.19140625,
+          22.27734375
+        ]
+      ],
+      "line_boxes_px" : [
+        [
+          40,
+          200,
+          539.00390625,
+          24
+        ],
+        [
+          40,
+          234,
+          430.96875,
+          24
+        ]
+      ],
+      "line_spacing_px" : 10,
+      "lines" : [
+        "Read https://example.com/guide before upgrading.",
+        "Version 2.4 does not require an account."
+      ],
+      "meaning_checks" : [
+        "업그레이드 전 안내 읽기",
+        "2.4는 계정 불필요",
+        "링크 포함 문장도 번역 대상"
+      ],
+      "source_language" : "en",
+      "source_text" : "Read https://example.com/guide before upgrading.\nVersion 2.4 does not require an account.",
+      "target_behavior_if_same_language" : "preserve_and_copy",
+      "x" : 40,
+      "y" : 200
+    },
+    {
+      "actual_font_runs" : [
+        {
+          "font" : "Helvetica",
+          "glyph_count" : 16,
+          "missing_glyphs" : 0
+        }
+      ],
+      "bounds_px" : [
+        40,
+        320,
+        159.3369140625,
+        18
+      ],
+      "copy_required" : true,
+      "expected_action" : "preserve_identifier",
+      "font" : "Helvetica",
+      "font_size_px" : 18,
+      "id" : "handle_c",
+      "if_language_pair_unsupported" : "exclude_translation_score; show_unsupported; retain_all_recognized_source_for_copy",
+      "ink_boxes_px" : [
+        [
+          41.9775390625,
+          320.59765625,
+          156.97265625,
+          17.244140625
+        ]
+      ],
+      "line_boxes_px" : [
+        [
+          40,
+          320,
+          159.3369140625,
+          18
+        ]
+      ],
+      "line_spacing_px" : 10,
+      "lines" : [
+        "@synthetic_gamma"
+      ],
+      "meaning_checks" : [
+
+      ],
+      "source_language" : "en",
+      "source_text" : "@synthetic_gamma",
+      "target_behavior_if_same_language" : "preserve_and_copy",
+      "x" : 40,
+      "y" : 320
+    },
+    {
+      "actual_font_runs" : [
+        {
+          "font" : "AppleSDGothicNeo-Regular",
+          "glyph_count" : 26,
+          "missing_glyphs" : 0
+        }
+      ],
+      "bounds_px" : [
+        40,
+        360,
+        452.18399999999991,
+        28.800058364868164
+      ],
+      "copy_required" : true,
+      "expected_action" : "preserve_same_language",
+      "font" : "AppleSDGothicNeo-Regular",
+      "font_size_px" : 24,
+      "id" : "post_c",
+      "if_language_pair_unsupported" : "exclude_translation_score; show_unsupported; retain_all_recognized_source_for_copy",
+      "ink_boxes_px" : [
+        [
+          41.728000000000002,
+          362.30404377365113,
+          448.12799999999993,
+          21.311999999999998
+        ]
+      ],
+      "line_boxes_px" : [
+        [
+          40,
+          360,
+          452.18399999999991,
+          28.800058364868164
+        ]
+      ],
+      "line_spacing_px" : 10,
+      "lines" : [
+        "다운로드를 거절해도 원문을 복사할 수 있습니다."
+      ],
+      "meaning_checks" : [
+
+      ],
+      "source_language" : "ko",
+      "source_text" : "다운로드를 거절해도 원문을 복사할 수 있습니다.",
+      "target_behavior_if_same_language" : "preserve_and_copy",
+      "x" : 40,
+      "y" : 360
+    }
+  ],
+  "controls" : {
+    "download_declined" : "copy available; no repeated prompt loop",
+    "engine_failure" : "copy available; local AI failure retains Apple result",
+    "same_language_target" : "rerun monolingual images with target equal to source; preserve all"
+  },
+  "default_target_language" : "ko",
+  "expectation" : "expectations/07_x_style.json",
+  "foreground" : "#14202B",
+  "height" : 460,
+  "id" : "07_x_style",
+  "image" : "images/07_x_style.png",
+  "reading_order" : [
+    "handle_a",
+    "post_a",
+    "handle_b",
+    "post_b",
+    "handle_c",
+    "post_c"
+  ],
+  "source_text" : "@synthetic_alpha\n\nThe preview is not a backup. Keep the original file.\n\n@synthetic_beta\n\nRead https://example.com/guide before upgrading.\nVersion 2.4 does not require an account.\n\n@synthetic_gamma\n\n다운로드를 거절해도 원문을 복사할 수 있습니다.",
+  "tags" : [
+    "x_style",
+    "neighbor_metadata"
+  ],
+  "width" : 1100
+}

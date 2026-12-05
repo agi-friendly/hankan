@@ -1,0 +1,275 @@
+{
+  "app_execution" : "not_run",
+  "background" : "#FFFFFF",
+  "blocks" : [
+    {
+      "actual_font_runs" : [
+        {
+          "font" : "Helvetica",
+          "glyph_count" : 15,
+          "missing_glyphs" : 0
+        }
+      ],
+      "bounds_px" : [
+        40,
+        40,
+        179.109375,
+        24
+      ],
+      "copy_required" : true,
+      "expected_action" : "preserve_identifier",
+      "font" : "Helvetica",
+      "font_size_px" : 24,
+      "id" : "handle",
+      "if_language_pair_unsupported" : "exclude_translation_score; show_unsupported; retain_all_recognized_source_for_copy",
+      "ink_boxes_px" : [
+        [
+          42.63671875,
+          40.796875,
+          176.19140625,
+          22.828125
+        ]
+      ],
+      "line_boxes_px" : [
+        [
+          40,
+          40,
+          179.109375,
+          24
+        ]
+      ],
+      "line_spacing_px" : 10,
+      "lines" : [
+        "@synthetic_user"
+      ],
+      "meaning_checks" : [
+
+      ],
+      "source_language" : "en",
+      "source_text" : "@synthetic_user",
+      "target_behavior_if_same_language" : "preserve_and_copy",
+      "x" : 40,
+      "y" : 40
+    },
+    {
+      "actual_font_runs" : [
+        {
+          "font" : "Helvetica",
+          "glyph_count" : 14,
+          "missing_glyphs" : 0
+        }
+      ],
+      "bounds_px" : [
+        40,
+        110,
+        193.78125,
+        24
+      ],
+      "copy_required" : true,
+      "expected_action" : "preserve_identifier",
+      "font" : "Helvetica",
+      "font_size_px" : 24,
+      "id" : "email",
+      "if_language_pair_unsupported" : "exclude_translation_score; show_unsupported; retain_all_recognized_source_for_copy",
+      "ink_boxes_px" : [
+        [
+          40.703125,
+          110.796875,
+          191.51953125,
+          22.6875
+        ]
+      ],
+      "line_boxes_px" : [
+        [
+          40,
+          110,
+          193.78125,
+          24
+        ]
+      ],
+      "line_spacing_px" : 10,
+      "lines" : [
+        "qa@example.com"
+      ],
+      "meaning_checks" : [
+
+      ],
+      "source_language" : "en",
+      "source_text" : "qa@example.com",
+      "target_behavior_if_same_language" : "preserve_and_copy",
+      "x" : 40,
+      "y" : 110
+    },
+    {
+      "actual_font_runs" : [
+        {
+          "font" : "Helvetica",
+          "glyph_count" : 37,
+          "missing_glyphs" : 0
+        }
+      ],
+      "bounds_px" : [
+        40,
+        180,
+        451.60546875,
+        24
+      ],
+      "copy_required" : true,
+      "expected_action" : "preserve_identifier",
+      "font" : "Helvetica",
+      "font_size_px" : 24,
+      "id" : "url",
+      "if_language_pair_unsupported" : "exclude_translation_score; show_unsupported; retain_all_recognized_source_for_copy",
+      "ink_boxes_px" : [
+        [
+          41.546875,
+          181.04296875,
+          449.26171875,
+          22.44140625
+        ]
+      ],
+      "line_boxes_px" : [
+        [
+          40,
+          180,
+          451.60546875,
+          24
+        ]
+      ],
+      "line_spacing_px" : 10,
+      "lines" : [
+        "https://example.com/v2?q=Hankan%202.4"
+      ],
+      "meaning_checks" : [
+
+      ],
+      "source_language" : "en",
+      "source_text" : "https://example.com/v2?q=Hankan%202.4",
+      "target_behavior_if_same_language" : "preserve_and_copy",
+      "x" : 40,
+      "y" : 180
+    },
+    {
+      "actual_font_runs" : [
+        {
+          "font" : "Helvetica",
+          "glyph_count" : 12,
+          "missing_glyphs" : 0
+        }
+      ],
+      "bounds_px" : [
+        40,
+        250,
+        150.75,
+        24
+      ],
+      "copy_required" : true,
+      "expected_action" : "preserve_uncertain_name",
+      "font" : "Helvetica",
+      "font_size_px" : 24,
+      "id" : "name",
+      "if_language_pair_unsupported" : "exclude_translation_score; show_unsupported; retain_all_recognized_source_for_copy",
+      "ink_boxes_px" : [
+        [
+          41.828125,
+          251.20703125,
+          148.359375,
+          22.58203125
+        ]
+      ],
+      "line_boxes_px" : [
+        [
+          40,
+          250,
+          150.75,
+          24
+        ]
+      ],
+      "line_spacing_px" : 10,
+      "lines" : [
+        "NebulaWidget"
+      ],
+      "meaning_checks" : [
+
+      ],
+      "source_language" : "en",
+      "source_text" : "NebulaWidget",
+      "target_behavior_if_same_language" : "preserve_and_copy",
+      "x" : 40,
+      "y" : 250
+    },
+    {
+      "actual_font_runs" : [
+        {
+          "font" : "Helvetica",
+          "glyph_count" : 20,
+          "missing_glyphs" : 0
+        }
+      ],
+      "bounds_px" : [
+        40,
+        320,
+        220.11328125,
+        24
+      ],
+      "copy_required" : true,
+      "expected_action" : "preserve_identifier",
+      "font" : "Helvetica",
+      "font_size_px" : 24,
+      "id" : "number",
+      "if_language_pair_unsupported" : "exclude_translation_score; show_unsupported; retain_all_recognized_source_for_copy",
+      "ink_boxes_px" : [
+        [
+          40.75,
+          320.796875,
+          218.40234375,
+          18.1640625
+        ]
+      ],
+      "line_boxes_px" : [
+        [
+          40,
+          320,
+          220.11328125,
+          24
+        ]
+      ],
+      "line_spacing_px" : 10,
+      "lines" : [
+        "2.4 / 250 ms / 16 GB"
+      ],
+      "meaning_checks" : [
+
+      ],
+      "source_language" : "en",
+      "source_text" : "2.4 / 250 ms / 16 GB",
+      "target_behavior_if_same_language" : "preserve_and_copy",
+      "x" : 40,
+      "y" : 320
+    }
+  ],
+  "controls" : {
+    "download_declined" : "copy available; no repeated prompt loop",
+    "engine_failure" : "copy available; local AI failure retains Apple result",
+    "same_language_target" : "rerun monolingual images with target equal to source; preserve all"
+  },
+  "default_target_language" : "ko",
+  "expectation" : "expectations/09_identifiers_only.json",
+  "foreground" : "#14202B",
+  "height" : 500,
+  "id" : "09_identifiers_only",
+  "image" : "images/09_identifiers_only.png",
+  "reading_order" : [
+    "handle",
+    "email",
+    "url",
+    "name",
+    "number"
+  ],
+  "source_text" : "@synthetic_user\n\nqa@example.com\n\nhttps://example.com/v2?q=Hankan%202.4\n\nNebulaWidget\n\n2.4 / 250 ms / 16 GB",
+  "tags" : [
+    "standalone_identifiers",
+    "copy_all"
+  ],
+  "width" : 1100
+}

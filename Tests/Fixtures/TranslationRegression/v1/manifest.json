@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "baseline_commit": "a3db417e1ed70d212fb5e31f44c12909f182a315",
+  "baseline_url": "https://github.com/agi-friendly/hankan/commit/a3db417e1ed70d212fb5e31f44c12909f182a315",
+  "coordinate_system": "image pixels, origin top-left; x right, y down; no point/Retina assumption",
+  "ui_localization_scope": [
+    "en",
+    "ko",
+    "zh (script undecided)",
+    "ja"
+  ],
+  "translation_support": "Query each engine per language pair at runtime; UI languages are not the supported-language list.",
+  "image_count": 17,
+  "cases": [
+    {
+      "id": "01_ko",
+      "image": "images/01_ko.png",
+      "expectation": "expectations/01_ko.json",
+      "png_bytes": 29673,
+      "png_sha256": "0fcb03ac5fdfccd18911d2d52ad65bc7d44bde38c9a0a2f847102de2345a1861"
+    },
+    {
+      "id": "02_en",
+      "image": "images/02_en.png",
+      "expectation": "expectations/02_en.json",
+      "png_bytes": 26221,
+      "png_sha256": "b75d12f774b34aa47dacb7e5079e29875ff3970008daea82ba71a532181af527"
+    },
+    {
+      "id": "03_zh_hans",
+      "image": "images/03_zh_hans.png",
+      "expectation": "expectations/03_zh_hans.json",
+      "png_bytes": 27824,
+      "png_sha256": "e4e98c17cd2fdbe62f4baf3e46fb908e789f16457e1f18cfa38bdcb24ba64fb8"
+    },
+    {
+      "id": "04_zh_hant",
+      "image": "images/04_zh_hant.png",
+      "expectation": "expectations/04_zh_hant.json",
+      "png_bytes": 28395,
+      "png_sha256": "6014f3a4165e03a0b2316b31b25c780b1fa90db71d96c78571c66d10aca8c60f"
+    },
+    {
+      "id": "05_ja",
+      "image": "images/05_ja.png",
+      "expectation": "expectations/05_ja.json",
+      "png_bytes": 34319,
+      "png_sha256": "c91f0fb69f73bb40a67da167309ec77b76727a67f1e55fd439a64bb573b78502"
+    },
+    {
+      "id": "06_mixed",
+      "image": "images/06_mixed.png",
+      "expectation": "expectations/06_mixed.json",
+      "png_bytes": 59604,
+      "png_sha256": "3e4a38389c12dcaeb28c67b6e6e109219bed072cbfa038261f21ea3ecee607b5"
+    },
+    {
+      "id": "07_x_style",
+      "image": "images/07_x_style.png",
+      "expectation": "expectations/07_x_style.json",
+      "png_bytes": 54943,
+      "png_sha256": "7b6a03f6d60c4db618cc9e1867e17ac6f2267d0c1053d515b065537242ad2b0f"
+    },
+    {
+      "id": "08_technical_code",
+      "image": "images/08_technical_code.png",
+      "expectation": "expectations/08_technical_code.json",
+      "png_bytes": 50709,
+      "png_sha256": "8d3e3660f29fae83ba908b64265c94161059cae2a741b2a874f83470027d2c87"
+    },
+    {
+      "id": "09_identifiers_only",
+      "image": "images/09_identifiers_only.png",
+      "expectation": "expectations/09_identifiers_only.json",
+      "png_bytes": 40402,
+      "png_sha256": "57bbb480e2c5f9facee8c6b9eda9384a13aead8c08c41604654ebde39ce61460"
+    },
+    {
+      "id": "10_inline_links",
+      "image": "images/10_inline_links.png",
+      "expectation": "expectations/10_inline_links.json",
+      "png_bytes": 41189,
+      "png_sha256": "ba2e9237e5cbb1ed1536f801981f5555aed6fc419cf5944ad6e9864b60469be5"
+    },
+    {
+      "id": "11_small_text",
+      "image": "images/11_small_text.png",
+      "expectation": "expectations/11_small_text.json",
+      "png_bytes": 20436,
+      "png_sha256": "d711714db5596b7886ff4fa376a2540fa52f22067fea0923c9791e01fda9e86a"
+    },
+    {
+      "id": "12_columns",
+      "image": "images/12_columns.png",
+      "expectation": "expectations/12_columns.json",
+      "png_bytes": 39086,
+      "png_sha256": "cc620dcbc929debd6f3d94447affaa6e653e2c650c6488494418d6439ae7f26b"
+    },
+    {
+      "id": "13_dark",
+      "image": "images/13_dark.png",
+      "expectation": "expectations/13_dark.json",
+      "png_bytes": 42833,
+      "png_sha256": "0d6cd08b6ac9ce52cc65e437e3ae68d6e98eff7c928945eedb05b85ea4b4fe91"
+    },
+    {
+      "id": "14_narrow",
+      "image": "images/14_narrow.png",
+      "expectation": "expectations/14_narrow.json",
+      "png_bytes": 12841,
+      "png_sha256": "c23b9fef0db9ae6498a20acf7f0e742d91d6dd42b35438272aee0d19c0ef21e2"
+    },
+    {
+      "id": "15_overflow",
+      "image": "images/15_overflow.png",
+      "expectation": "expectations/15_overflow.json",
+      "png_bytes": 10198,
+      "png_sha256": "c3a2ab1023c05a3c014622e675c33f29decf6a492cd5c0c84b79a16eb847f7e8"
+    },
+    {
+      "id": "16_speed_12",
+      "image": "images/16_speed_12.png",
+      "expectation": "expectations/16_speed_12.json",
+      "png_bytes": 199736,
+      "png_sha256": "faca1baf4274488cdbae98a663adee9ed34df5fb82c8ce7a0c6ae8a2097ec7cf"
+    },
+    {
+      "id": "17_pair_probe",
+      "image": "images/17_pair_probe.png",
+      "expectation": "expectations/17_pair_probe.json",
+      "png_bytes": 10143,
+      "png_sha256": "0507f55f8e9e0612090bc235a751b28c50a42c8fdde60b1483734b374271f5f8"
+    }
+  ],
+  "app_execution": "not_run",
+  "performance_measurement": "not_run",
+  "protocol_files": [
+    "scoring.json",
+    "evaluation_template.json",
+    "performance_protocol.json",
+    "fixed_render_inputs.json",
+    "performance_comparison.csv",
+    "README.md"
+  ],
+  "source_archive_sha256": "01b10a24fe78a3a78a9afe6a492c7280a4934b5af20851058f7b860ae81638c3",
+  "license": "MIT",
+  "synthetic": true
+}

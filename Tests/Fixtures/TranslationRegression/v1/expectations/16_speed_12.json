@@ -1,0 +1,865 @@
+{
+  "app_execution" : "not_run",
+  "background" : "#FFFFFF",
+  "blocks" : [
+    {
+      "actual_font_runs" : [
+        {
+          "font" : "Helvetica",
+          "glyph_count" : 46,
+          "missing_glyphs" : 0
+        },
+        {
+          "font" : "Helvetica",
+          "glyph_count" : 42,
+          "missing_glyphs" : 0
+        }
+      ],
+      "bounds_px" : [
+        36,
+        30,
+        427.27001953125,
+        52
+      ],
+      "copy_required" : true,
+      "expected_action" : "translate",
+      "font" : "Helvetica",
+      "font_size_px" : 21,
+      "id" : "p01",
+      "if_language_pair_unsupported" : "exclude_translation_score; show_unsupported; retain_all_recognized_source_for_copy",
+      "ink_boxes_px" : [
+        [
+          36.33837890625,
+          30.89208984375,
+          425.03466796875,
+          19.92333984375
+        ],
+        [
+          36.37939453125,
+          61.89208984375,
+          385.63916015625,
+          19.92333984375
+        ]
+      ],
+      "line_boxes_px" : [
+        [
+          36,
+          30,
+          427.27001953125,
+          21
+        ],
+        [
+          36,
+          61,
+          387.91552734375,
+          21
+        ]
+      ],
+      "line_spacing_px" : 10,
+      "lines" : [
+        "Test item 01: keep the original file unchanged.",
+        "Wait for 250 ms before copying the result."
+      ],
+      "meaning_checks" : [
+        "항목 01 유지",
+        "원본 변경 금지",
+        "250 ms 후 복사"
+      ],
+      "source_language" : "en",
+      "source_text" : "Test item 01: keep the original file unchanged.\nWait for 250 ms before copying the result.",
+      "target_behavior_if_same_language" : "preserve_and_copy",
+      "x" : 36,
+      "y" : 30
+    },
+    {
+      "actual_font_runs" : [
+        {
+          "font" : "Helvetica",
+          "glyph_count" : 46,
+          "missing_glyphs" : 0
+        },
+        {
+          "font" : "Helvetica",
+          "glyph_count" : 42,
+          "missing_glyphs" : 0
+        }
+      ],
+      "bounds_px" : [
+        36,
+        121,
+        427.27001953125,
+        52
+      ],
+      "copy_required" : true,
+      "expected_action" : "translate",
+      "font" : "Helvetica",
+      "font_size_px" : 21,
+      "id" : "p02",
+      "if_language_pair_unsupported" : "exclude_translation_score; show_unsupported; retain_all_recognized_source_for_copy",
+      "ink_boxes_px" : [
+        [
+          36.33837890625,
+          121.89208984375,
+          425.03466796875,
+          19.92333984375
+        ],
+        [
+          36.37939453125,
+          152.89208984375,
+          385.63916015625,
+          19.92333984375
+        ]
+      ],
+      "line_boxes_px" : [
+        [
+          36,
+          121,
+          427.27001953125,
+          21
+        ],
+        [
+          36,
+          152,
+          387.91552734375,
+          21
+        ]
+      ],
+      "line_spacing_px" : 10,
+      "lines" : [
+        "Test item 02: keep the original file unchanged.",
+        "Wait for 250 ms before copying the result."
+      ],
+      "meaning_checks" : [
+        "항목 02 유지",
+        "원본 변경 금지",
+        "250 ms 후 복사"
+      ],
+      "source_language" : "en",
+      "source_text" : "Test item 02: keep the original file unchanged.\nWait for 250 ms before copying the result.",
+      "target_behavior_if_same_language" : "preserve_and_copy",
+      "x" : 36,
+      "y" : 121
+    },
+    {
+      "actual_font_runs" : [
+        {
+          "font" : "Helvetica",
+          "glyph_count" : 46,
+          "missing_glyphs" : 0
+        },
+        {
+          "font" : "Helvetica",
+          "glyph_count" : 42,
+          "missing_glyphs" : 0
+        }
+      ],
+      "bounds_px" : [
+        36,
+        212,
+        427.27001953125,
+        52
+      ],
+      "copy_required" : true,
+      "expected_action" : "translate",
+      "font" : "Helvetica",
+      "font_size_px" : 21,
+      "id" : "p03",
+      "if_language_pair_unsupported" : "exclude_translation_score; show_unsupported; retain_all_recognized_source_for_copy",
+      "ink_boxes_px" : [
+        [
+          36.33837890625,
+          212.89208984375,
+          425.03466796875,
+          19.92333984375
+        ],
+        [
+          36.37939453125,
+          243.89208984375,
+          385.63916015625,
+          19.92333984375
+        ]
+      ],
+      "line_boxes_px" : [
+        [
+          36,
+          212,
+          427.27001953125,
+          21
+        ],
+        [
+          36,
+          243,
+          387.91552734375,
+          21
+        ]
+      ],
+      "line_spacing_px" : 10,
+      "lines" : [
+        "Test item 03: keep the original file unchanged.",
+        "Wait for 250 ms before copying the result."
+      ],
+      "meaning_checks" : [
+        "항목 03 유지",
+        "원본 변경 금지",
+        "250 ms 후 복사"
+      ],
+      "source_language" : "en",
+      "source_text" : "Test item 03: keep the original file unchanged.\nWait for 250 ms before copying the result.",
+      "target_behavior_if_same_language" : "preserve_and_copy",
+      "x" : 36,
+      "y" : 212
+    },
+    {
+      "actual_font_runs" : [
+        {
+          "font" : "Helvetica",
+          "glyph_count" : 46,
+          "missing_glyphs" : 0
+        },
+        {
+          "font" : "Helvetica",
+          "glyph_count" : 42,
+          "missing_glyphs" : 0
+        }
+      ],
+      "bounds_px" : [
+        36,
+        303,
+        427.27001953125,
+        52
+      ],
+      "copy_required" : true,
+      "expected_action" : "translate",
+      "font" : "Helvetica",
+      "font_size_px" : 21,
+      "id" : "p04",
+      "if_language_pair_unsupported" : "exclude_translation_score; show_unsupported; retain_all_recognized_source_for_copy",
+      "ink_boxes_px" : [
+        [
+          36.33837890625,
+          303.89208984375,
+          425.03466796875,
+          19.92333984375
+        ],
+        [
+          36.37939453125,
+          334.89208984375,
+          385.63916015625,
+          19.92333984375
+        ]
+      ],
+      "line_boxes_px" : [
+        [
+          36,
+          303,
+          427.27001953125,
+          21
+        ],
+        [
+          36,
+          334,
+          387.91552734375,
+          21
+        ]
+      ],
+      "line_spacing_px" : 10,
+      "lines" : [
+        "Test item 04: keep the original file unchanged.",
+        "Wait for 250 ms before copying the result."
+      ],
+      "meaning_checks" : [
+        "항목 04 유지",
+        "원본 변경 금지",
+        "250 ms 후 복사"
+      ],
+      "source_language" : "en",
+      "source_text" : "Test item 04: keep the original file unchanged.\nWait for 250 ms before copying the result.",
+      "target_behavior_if_same_language" : "preserve_and_copy",
+      "x" : 36,
+      "y" : 303
+    },
+    {
+      "actual_font_runs" : [
+        {
+          "font" : "Helvetica",
+          "glyph_count" : 46,
+          "missing_glyphs" : 0
+        },
+        {
+          "font" : "Helvetica",
+          "glyph_count" : 42,
+          "missing_glyphs" : 0
+        }
+      ],
+      "bounds_px" : [
+        36,
+        394,
+        427.27001953125,
+        52
+      ],
+      "copy_required" : true,
+      "expected_action" : "translate",
+      "font" : "Helvetica",
+      "font_size_px" : 21,
+      "id" : "p05",
+      "if_language_pair_unsupported" : "exclude_translation_score; show_unsupported; retain_all_recognized_source_for_copy",
+      "ink_boxes_px" : [
+        [
+          36.33837890625,
+          394.89208984375,
+          425.03466796875,
+          19.92333984375
+        ],
+        [
+          36.37939453125,
+          425.89208984375,
+          385.63916015625,
+          19.92333984375
+        ]
+      ],
+      "line_boxes_px" : [
+        [
+          36,
+          394,
+          427.27001953125,
+          21
+        ],
+        [
+          36,
+          425,
+          387.91552734375,
+          21
+        ]
+      ],
+      "line_spacing_px" : 10,
+      "lines" : [
+        "Test item 05: keep the original file unchanged.",
+        "Wait for 250 ms before copying the result."
+      ],
+      "meaning_checks" : [
+        "항목 05 유지",
+        "원본 변경 금지",
+        "250 ms 후 복사"
+      ],
+      "source_language" : "en",
+      "source_text" : "Test item 05: keep the original file unchanged.\nWait for 250 ms before copying the result.",
+      "target_behavior_if_same_language" : "preserve_and_copy",
+      "x" : 36,
+      "y" : 394
+    },
+    {
+      "actual_font_runs" : [
+        {
+          "font" : "Helvetica",
+          "glyph_count" : 46,
+          "missing_glyphs" : 0
+        },
+        {
+          "font" : "Helvetica",
+          "glyph_count" : 42,
+          "missing_glyphs" : 0
+        }
+      ],
+      "bounds_px" : [
+        36,
+        485,
+        427.27001953125,
+        52
+      ],
+      "copy_required" : true,
+      "expected_action" : "translate",
+      "font" : "Helvetica",
+      "font_size_px" : 21,
+      "id" : "p06",
+      "if_language_pair_unsupported" : "exclude_translation_score; show_unsupported; retain_all_recognized_source_for_copy",
+      "ink_boxes_px" : [
+        [
+          36.33837890625,
+          485.89208984375,
+          425.03466796875,
+          19.92333984375
+        ],
+        [
+          36.37939453125,
+          516.89208984375,
+          385.63916015625,
+          19.92333984375
+        ]
+      ],
+      "line_boxes_px" : [
+        [
+          36,
+          485,
+          427.27001953125,
+          21
+        ],
+        [
+          36,
+          516,
+          387.91552734375,
+          21
+        ]
+      ],
+      "line_spacing_px" : 10,
+      "lines" : [
+        "Test item 06: keep the original file unchanged.",
+        "Wait for 250 ms before copying the result."
+      ],
+      "meaning_checks" : [
+        "항목 06 유지",
+        "원본 변경 금지",
+        "250 ms 후 복사"
+      ],
+      "source_language" : "en",
+      "source_text" : "Test item 06: keep the original file unchanged.\nWait for 250 ms before copying the result.",
+      "target_behavior_if_same_language" : "preserve_and_copy",
+      "x" : 36,
+      "y" : 485
+    },
+    {
+      "actual_font_runs" : [
+        {
+          "font" : "Helvetica",
+          "glyph_count" : 46,
+          "missing_glyphs" : 0
+        },
+        {
+          "font" : "Helvetica",
+          "glyph_count" : 42,
+          "missing_glyphs" : 0
+        }
+      ],
+      "bounds_px" : [
+        36,
+        576,
+        427.27001953125,
+        52
+      ],
+      "copy_required" : true,
+      "expected_action" : "translate",
+      "font" : "Helvetica",
+      "font_size_px" : 21,
+      "id" : "p07",
+      "if_language_pair_unsupported" : "exclude_translation_score; show_unsupported; retain_all_recognized_source_for_copy",
+      "ink_boxes_px" : [
+        [
+          36.33837890625,
+          576.89208984375,
+          425.03466796875,
+          19.92333984375
+        ],
+        [
+          36.37939453125,
+          607.89208984375,
+          385.63916015625,
+          19.92333984375
+        ]
+      ],
+      "line_boxes_px" : [
+        [
+          36,
+          576,
+          427.27001953125,
+          21
+        ],
+        [
+          36,
+          607,
+          387.91552734375,
+          21
+        ]
+      ],
+      "line_spacing_px" : 10,
+      "lines" : [
+        "Test item 07: keep the original file unchanged.",
+        "Wait for 250 ms before copying the result."
+      ],
+      "meaning_checks" : [
+        "항목 07 유지",
+        "원본 변경 금지",
+        "250 ms 후 복사"
+      ],
+      "source_language" : "en",
+      "source_text" : "Test item 07: keep the original file unchanged.\nWait for 250 ms before copying the result.",
+      "target_behavior_if_same_language" : "preserve_and_copy",
+      "x" : 36,
+      "y" : 576
+    },
+    {
+      "actual_font_runs" : [
+        {
+          "font" : "Helvetica",
+          "glyph_count" : 46,
+          "missing_glyphs" : 0
+        },
+        {
+          "font" : "Helvetica",
+          "glyph_count" : 42,
+          "missing_glyphs" : 0
+        }
+      ],
+      "bounds_px" : [
+        36,
+        667,
+        427.27001953125,
+        52
+      ],
+      "copy_required" : true,
+      "expected_action" : "translate",
+      "font" : "Helvetica",
+      "font_size_px" : 21,
+      "id" : "p08",
+      "if_language_pair_unsupported" : "exclude_translation_score; show_unsupported; retain_all_recognized_source_for_copy",
+      "ink_boxes_px" : [
+        [
+          36.33837890625,
+          667.89208984375,
+          425.03466796875,
+          19.92333984375
+        ],
+        [
+          36.37939453125,
+          698.89208984375,
+          385.63916015625,
+          19.92333984375
+        ]
+      ],
+      "line_boxes_px" : [
+        [
+          36,
+          667,
+          427.27001953125,
+          21
+        ],
+        [
+          36,
+          698,
+          387.91552734375,
+          21
+        ]
+      ],
+      "line_spacing_px" : 10,
+      "lines" : [
+        "Test item 08: keep the original file unchanged.",
+        "Wait for 250 ms before copying the result."
+      ],
+      "meaning_checks" : [
+        "항목 08 유지",
+        "원본 변경 금지",
+        "250 ms 후 복사"
+      ],
+      "source_language" : "en",
+      "source_text" : "Test item 08: keep the original file unchanged.\nWait for 250 ms before copying the result.",
+      "target_behavior_if_same_language" : "preserve_and_copy",
+      "x" : 36,
+      "y" : 667
+    },
+    {
+      "actual_font_runs" : [
+        {
+          "font" : "Helvetica",
+          "glyph_count" : 46,
+          "missing_glyphs" : 0
+        },
+        {
+          "font" : "Helvetica",
+          "glyph_count" : 42,
+          "missing_glyphs" : 0
+        }
+      ],
+      "bounds_px" : [
+        36,
+        758,
+        427.27001953125,
+        52
+      ],
+      "copy_required" : true,
+      "expected_action" : "translate",
+      "font" : "Helvetica",
+      "font_size_px" : 21,
+      "id" : "p09",
+      "if_language_pair_unsupported" : "exclude_translation_score; show_unsupported; retain_all_recognized_source_for_copy",
+      "ink_boxes_px" : [
+        [
+          36.33837890625,
+          758.89208984375,
+          425.03466796875,
+          19.92333984375
+        ],
+        [
+          36.37939453125,
+          789.89208984375,
+          385.63916015625,
+          19.92333984375
+        ]
+      ],
+      "line_boxes_px" : [
+        [
+          36,
+          758,
+          427.27001953125,
+          21
+        ],
+        [
+          36,
+          789,
+          387.91552734375,
+          21
+        ]
+      ],
+      "line_spacing_px" : 10,
+      "lines" : [
+        "Test item 09: keep the original file unchanged.",
+        "Wait for 250 ms before copying the result."
+      ],
+      "meaning_checks" : [
+        "항목 09 유지",
+        "원본 변경 금지",
+        "250 ms 후 복사"
+      ],
+      "source_language" : "en",
+      "source_text" : "Test item 09: keep the original file unchanged.\nWait for 250 ms before copying the result.",
+      "target_behavior_if_same_language" : "preserve_and_copy",
+      "x" : 36,
+      "y" : 758
+    },
+    {
+      "actual_font_runs" : [
+        {
+          "font" : "Helvetica",
+          "glyph_count" : 46,
+          "missing_glyphs" : 0
+        },
+        {
+          "font" : "Helvetica",
+          "glyph_count" : 42,
+          "missing_glyphs" : 0
+        }
+      ],
+      "bounds_px" : [
+        36,
+        849,
+        427.27001953125,
+        52
+      ],
+      "copy_required" : true,
+      "expected_action" : "translate",
+      "font" : "Helvetica",
+      "font_size_px" : 21,
+      "id" : "p10",
+      "if_language_pair_unsupported" : "exclude_translation_score; show_unsupported; retain_all_recognized_source_for_copy",
+      "ink_boxes_px" : [
+        [
+          36.33837890625,
+          849.89208984375,
+          425.03466796875,
+          19.92333984375
+        ],
+        [
+          36.37939453125,
+          880.89208984375,
+          385.63916015625,
+          19.92333984375
+        ]
+      ],
+      "line_boxes_px" : [
+        [
+          36,
+          849,
+          427.27001953125,
+          21
+        ],
+        [
+          36,
+          880,
+          387.91552734375,
+          21
+        ]
+      ],
+      "line_spacing_px" : 10,
+      "lines" : [
+        "Test item 10: keep the original file unchanged.",
+        "Wait for 250 ms before copying the result."
+      ],
+      "meaning_checks" : [
+        "항목 10 유지",
+        "원본 변경 금지",
+        "250 ms 후 복사"
+      ],
+      "source_language" : "en",
+      "source_text" : "Test item 10: keep the original file unchanged.\nWait for 250 ms before copying the result.",
+      "target_behavior_if_same_language" : "preserve_and_copy",
+      "x" : 36,
+      "y" : 849
+    },
+    {
+      "actual_font_runs" : [
+        {
+          "font" : "Helvetica",
+          "glyph_count" : 46,
+          "missing_glyphs" : 0
+        },
+        {
+          "font" : "Helvetica",
+          "glyph_count" : 42,
+          "missing_glyphs" : 0
+        }
+      ],
+      "bounds_px" : [
+        36,
+        940,
+        425.7216796875,
+        52
+      ],
+      "copy_required" : true,
+      "expected_action" : "translate",
+      "font" : "Helvetica",
+      "font_size_px" : 21,
+      "id" : "p11",
+      "if_language_pair_unsupported" : "exclude_translation_score; show_unsupported; retain_all_recognized_source_for_copy",
+      "ink_boxes_px" : [
+        [
+          36.33837890625,
+          940.89208984375,
+          423.486328125,
+          19.92333984375
+        ],
+        [
+          36.37939453125,
+          971.89208984375,
+          385.63916015625,
+          19.92333984375
+        ]
+      ],
+      "line_boxes_px" : [
+        [
+          36,
+          940,
+          425.7216796875,
+          21
+        ],
+        [
+          36,
+          971,
+          387.91552734375,
+          21
+        ]
+      ],
+      "line_spacing_px" : 10,
+      "lines" : [
+        "Test item 11: keep the original file unchanged.",
+        "Wait for 250 ms before copying the result."
+      ],
+      "meaning_checks" : [
+        "항목 11 유지",
+        "원본 변경 금지",
+        "250 ms 후 복사"
+      ],
+      "source_language" : "en",
+      "source_text" : "Test item 11: keep the original file unchanged.\nWait for 250 ms before copying the result.",
+      "target_behavior_if_same_language" : "preserve_and_copy",
+      "x" : 36,
+      "y" : 940
+    },
+    {
+      "actual_font_runs" : [
+        {
+          "font" : "Helvetica",
+          "glyph_count" : 46,
+          "missing_glyphs" : 0
+        },
+        {
+          "font" : "Helvetica",
+          "glyph_count" : 42,
+          "missing_glyphs" : 0
+        }
+      ],
+      "bounds_px" : [
+        36,
+        1031,
+        427.27001953125,
+        52
+      ],
+      "copy_required" : true,
+      "expected_action" : "translate",
+      "font" : "Helvetica",
+      "font_size_px" : 21,
+      "id" : "p12",
+      "if_language_pair_unsupported" : "exclude_translation_score; show_unsupported; retain_all_recognized_source_for_copy",
+      "ink_boxes_px" : [
+        [
+          36.33837890625,
+          1031.89208984375,
+          425.03466796875,
+          19.92333984375
+        ],
+        [
+          36.37939453125,
+          1062.89208984375,
+          385.63916015625,
+          19.92333984375
+        ]
+      ],
+      "line_boxes_px" : [
+        [
+          36,
+          1031,
+          427.27001953125,
+          21
+        ],
+        [
+          36,
+          1062,
+          387.91552734375,
+          21
+        ]
+      ],
+      "line_spacing_px" : 10,
+      "lines" : [
+        "Test item 12: keep the original file unchanged.",
+        "Wait for 250 ms before copying the result."
+      ],
+      "meaning_checks" : [
+        "항목 12 유지",
+        "원본 변경 금지",
+        "250 ms 후 복사"
+      ],
+      "source_language" : "en",
+      "source_text" : "Test item 12: keep the original file unchanged.\nWait for 250 ms before copying the result.",
+      "target_behavior_if_same_language" : "preserve_and_copy",
+      "x" : 36,
+      "y" : 1031
+    }
+  ],
+  "controls" : {
+    "download_declined" : "copy available; no repeated prompt loop",
+    "engine_failure" : "copy available; local AI failure retains Apple result",
+    "same_language_target" : "rerun monolingual images with target equal to source; preserve all"
+  },
+  "default_target_language" : "ko",
+  "expectation" : "expectations/16_speed_12.json",
+  "foreground" : "#14202B",
+  "height" : 1140,
+  "id" : "16_speed_12",
+  "image" : "images/16_speed_12.png",
+  "reading_order" : [
+    "p01",
+    "p02",
+    "p03",
+    "p04",
+    "p05",
+    "p06",
+    "p07",
+    "p08",
+    "p09",
+    "p10",
+    "p11",
+    "p12"
+  ],
+  "source_text" : "Test item 01: keep the original file unchanged.\nWait for 250 ms before copying the result.\n\nTest item 02: keep the original file unchanged.\nWait for 250 ms before copying the result.\n\nTest item 03: keep the original file unchanged.\nWait for 250 ms before copying the result.\n\nTest item 04: keep the original file unchanged.\nWait for 250 ms before copying the result.\n\nTest item 05: keep the original file unchanged.\nWait for 250 ms before copying the result.\n\nTest item 06: keep the original file unchanged.\nWait for 250 ms before copying the result.\n\nTest item 07: keep the original file unchanged.\nWait for 250 ms before copying the result.\n\nTest item 08: keep the original file unchanged.\nWait for 250 ms before copying the result.\n\nTest item 09: keep the original file unchanged.\nWait for 250 ms before copying the result.\n\nTest item 10: keep the original file unchanged.\nWait for 250 ms before copying the result.\n\nTest item 11: keep the original file unchanged.\nWait for 250 ms before copying the result.\n\nTest item 12: keep the original file unchanged.\nWait for 250 ms before copying the result.",
+  "tags" : [
+    "speed",
+    "exactly_12_english_paragraphs"
+  ],
+  "width" : 880
+}

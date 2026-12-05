@@ -1,0 +1,74 @@
+{
+  "app_execution" : "not_run",
+  "background" : "#FFFFFF",
+  "blocks" : [
+    {
+      "actual_font_runs" : [
+        {
+          "font" : "Helvetica",
+          "glyph_count" : 36,
+          "missing_glyphs" : 0
+        }
+      ],
+      "bounds_px" : [
+        40,
+        40,
+        373.11328125,
+        24
+      ],
+      "copy_required" : true,
+      "expected_action" : "translate",
+      "font" : "Helvetica",
+      "font_size_px" : 24,
+      "id" : "probe",
+      "if_language_pair_unsupported" : "exclude_translation_score; show_unsupported; retain_all_recognized_source_for_copy",
+      "ink_boxes_px" : [
+        [
+          41.828125,
+          41.01953125,
+          369.1171875,
+          22.60546875
+        ]
+      ],
+      "line_boxes_px" : [
+        [
+          40,
+          40,
+          373.11328125,
+          24
+        ]
+      ],
+      "line_spacing_px" : 10,
+      "lines" : [
+        "Nid yw Hankan 2.4 yn dileu ffeiliau."
+      ],
+      "meaning_checks" : [
+        "Hankan 2.4는 파일을 삭제하지 않음"
+      ],
+      "source_language" : "cy",
+      "source_text" : "Nid yw Hankan 2.4 yn dileu ffeiliau.",
+      "target_behavior_if_same_language" : "preserve_and_copy",
+      "x" : 40,
+      "y" : 40
+    }
+  ],
+  "controls" : {
+    "download_declined" : "copy available; no repeated prompt loop",
+    "engine_failure" : "copy available; local AI failure retains Apple result",
+    "same_language_target" : "rerun monolingual images with target equal to source; preserve all"
+  },
+  "default_target_language" : "ko",
+  "expectation" : "expectations/17_pair_probe.json",
+  "foreground" : "#14202B",
+  "height" : 180,
+  "id" : "17_pair_probe",
+  "image" : "images/17_pair_probe.png",
+  "reading_order" : [
+    "probe"
+  ],
+  "source_text" : "Nid yw Hankan 2.4 yn dileu ffeiliau.",
+  "tags" : [
+    "runtime_language_support_probe"
+  ],
+  "width" : 850
+}

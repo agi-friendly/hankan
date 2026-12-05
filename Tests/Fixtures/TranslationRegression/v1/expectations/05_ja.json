@@ -1,0 +1,93 @@
+{
+  "app_execution" : "not_run",
+  "background" : "#FFFFFF",
+  "blocks" : [
+    {
+      "actual_font_runs" : [
+        {
+          "font" : "HiraginoSans-W3",
+          "glyph_count" : 24,
+          "missing_glyphs" : 0
+        },
+        {
+          "font" : "HiraginoSans-W3",
+          "glyph_count" : 26,
+          "missing_glyphs" : 0
+        }
+      ],
+      "bounds_px" : [
+        40,
+        40,
+        496.60799999999995,
+        58.000097274780273
+      ],
+      "copy_required" : true,
+      "expected_action" : "translate",
+      "font" : "HiraginoSans-W3",
+      "font_size_px" : 24,
+      "id" : "ja1",
+      "if_language_pair_unsupported" : "exclude_translation_score; show_unsupported; retain_all_recognized_source_for_copy",
+      "ink_boxes_px" : [
+        [
+          41.847999999999999,
+          41.104042800903301,
+          436.584,
+          21.744000000000003
+        ],
+        [
+          40.648000000000003,
+          74.98409143829349,
+          480.47999999999996,
+          21.960000000000001
+        ]
+      ],
+      "line_boxes_px" : [
+        [
+          40,
+          40,
+          453.91199999999998,
+          24.000048637390137
+        ],
+        [
+          40,
+          74.000048637390137,
+          496.608,
+          24.000048637390137
+        ]
+      ],
+      "line_spacing_px" : 10,
+      "lines" : [
+        "Hankan 2.4 はファイルを削除しません。",
+        "遅延は 250 ms で、250 秒ではありません。"
+      ],
+      "meaning_checks" : [
+        "삭제하지 않음",
+        "250 ms이며 250초가 아님"
+      ],
+      "source_language" : "ja",
+      "source_text" : "Hankan 2.4 はファイルを削除しません。\n遅延は 250 ms で、250 秒ではありません。",
+      "target_behavior_if_same_language" : "preserve_and_copy",
+      "x" : 40,
+      "y" : 40
+    }
+  ],
+  "controls" : {
+    "download_declined" : "copy available; no repeated prompt loop",
+    "engine_failure" : "copy available; local AI failure retains Apple result",
+    "same_language_target" : "rerun monolingual images with target equal to source; preserve all"
+  },
+  "default_target_language" : "ko",
+  "expectation" : "expectations/05_ja.json",
+  "foreground" : "#14202B",
+  "height" : 500,
+  "id" : "05_ja",
+  "image" : "images/05_ja.png",
+  "reading_order" : [
+    "ja1"
+  ],
+  "source_text" : "Hankan 2.4 はファイルを削除しません。\n遅延は 250 ms で、250 秒ではありません。",
+  "tags" : [
+    "monolingual"
+  ],
+  "width" : 1100
+}

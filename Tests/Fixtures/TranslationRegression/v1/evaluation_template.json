@@ -1,0 +1,26 @@
+{
+  "run_id": null,
+  "app_commit": null,
+  "engine": null,
+  "model_or_strategy": null,
+  "os": null,
+  "case_id": null,
+  "source_target_pair": null,
+  "pair_support_status": "unknown",
+  "recognized_source": null,
+  "copied_source": null,
+  "ocr_blocks": [],
+  "translation_blocks": [],
+  "scores": {
+    "ocr_source": "not_run",
+    "reading_order": "not_run",
+    "geometry": "not_run",
+    "eligibility": "not_run",
+    "translation_meaning": "not_run",
+    "display": "not_run",
+    "failure_behavior": "not_run"
+  },
+  "regression_candidates": [],
+  "reviewer_notes": null,
+  "actual_app_test": "not_run"
+}

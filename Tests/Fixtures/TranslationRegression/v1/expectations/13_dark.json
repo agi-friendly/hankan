@@ -1,0 +1,225 @@
+{
+  "app_execution" : "not_run",
+  "background" : "#17202A",
+  "blocks" : [
+    {
+      "actual_font_runs" : [
+        {
+          "font" : "Helvetica",
+          "glyph_count" : 44,
+          "missing_glyphs" : 0
+        }
+      ],
+      "bounds_px" : [
+        40,
+        40,
+        477.62109375,
+        24
+      ],
+      "copy_required" : true,
+      "expected_action" : "translate",
+      "font" : "Helvetica",
+      "font_size_px" : 24,
+      "id" : "dark_en",
+      "if_language_pair_unsupported" : "exclude_translation_score; show_unsupported; retain_all_recognized_source_for_copy",
+      "ink_boxes_px" : [
+        [
+          41.93359375,
+          41.20703125,
+          473.51953125,
+          22.58203125
+        ]
+      ],
+      "line_boxes_px" : [
+        [
+          40,
+          40,
+          477.62109375,
+          24
+        ]
+      ],
+      "line_spacing_px" : 10,
+      "lines" : [
+        "Dark mode does not change the original text."
+      ],
+      "meaning_checks" : [
+        "다크 모드가 원문을 바꾸지 않음"
+      ],
+      "source_language" : "en",
+      "source_text" : "Dark mode does not change the original text.",
+      "target_behavior_if_same_language" : "preserve_and_copy",
+      "x" : 40,
+      "y" : 40
+    },
+    {
+      "actual_font_runs" : [
+        {
+          "font" : "HiraginoSans-W3",
+          "glyph_count" : 20,
+          "missing_glyphs" : 0
+        }
+      ],
+      "bounds_px" : [
+        40,
+        125,
+        429.12,
+        24.000048637390137
+      ],
+      "copy_required" : true,
+      "expected_action" : "translate",
+      "font" : "HiraginoSans-W3",
+      "font_size_px" : 24,
+      "id" : "dark_ja",
+      "if_language_pair_unsupported" : "exclude_translation_score; show_unsupported; retain_all_recognized_source_for_copy",
+      "ink_boxes_px" : [
+        [
+          40.671999999999997,
+          125.98404280090335,
+          412.96799999999996,
+          21.960000000000001
+        ]
+      ],
+      "line_boxes_px" : [
+        [
+          40,
+          125,
+          429.12,
+          24.000048637390137
+        ]
+      ],
+      "line_spacing_px" : 10,
+      "lines" : [
+        "残り時間は 12 秒です。削除しません。"
+      ],
+      "meaning_checks" : [
+        "12초",
+        "삭제하지 않음"
+      ],
+      "source_language" : "ja",
+      "source_text" : "残り時間は 12 秒です。削除しません。",
+      "target_behavior_if_same_language" : "preserve_and_copy",
+      "x" : 40,
+      "y" : 125
+    },
+    {
+      "actual_font_runs" : [
+        {
+          "font" : "PingFangSC-Regular",
+          "glyph_count" : 13,
+          "missing_glyphs" : 0
+        }
+      ],
+      "bounds_px" : [
+        40,
+        210,
+        243.12,
+        33.600068092346191
+      ],
+      "copy_required" : true,
+      "expected_action" : "translate",
+      "font" : "PingFangSC-Regular",
+      "font_size_px" : 24,
+      "id" : "dark_zh",
+      "if_language_pair_unsupported" : "exclude_translation_score; show_unsupported; retain_all_recognized_source_for_copy",
+      "ink_boxes_px" : [
+        [
+          40.984000000000002,
+          215.90405155563354,
+          227.256,
+          22.152000000000001
+        ]
+      ],
+      "line_boxes_px" : [
+        [
+          40,
+          210,
+          243.12,
+          33.600068092346191
+        ]
+      ],
+      "line_spacing_px" : 10,
+      "lines" : [
+        "版本 2.4 不需要登录。"
+      ],
+      "meaning_checks" : [
+        "2.4 로그인 불필요"
+      ],
+      "source_language" : "zh-Hans",
+      "source_text" : "版本 2.4 不需要登录。",
+      "target_behavior_if_same_language" : "preserve_and_copy",
+      "x" : 40,
+      "y" : 210
+    },
+    {
+      "actual_font_runs" : [
+        {
+          "font" : "AppleSDGothicNeo-Regular",
+          "glyph_count" : 21,
+          "missing_glyphs" : 0
+        }
+      ],
+      "bounds_px" : [
+        40,
+        295,
+        348.38399999999996,
+        28.800058364868164
+      ],
+      "copy_required" : true,
+      "expected_action" : "preserve_same_language",
+      "font" : "AppleSDGothicNeo-Regular",
+      "font_size_px" : 24,
+      "id" : "dark_ko",
+      "if_language_pair_unsupported" : "exclude_translation_score; show_unsupported; retain_all_recognized_source_for_copy",
+      "ink_boxes_px" : [
+        [
+          40.671999999999997,
+          297.30404377365113,
+          345.3839999999999,
+          21.311999999999998
+        ]
+      ],
+      "line_boxes_px" : [
+        [
+          40,
+          295,
+          348.38399999999996,
+          28.800058364868164
+        ]
+      ],
+      "line_spacing_px" : 10,
+      "lines" : [
+        "원문 복사는 계속 사용할 수 있습니다."
+      ],
+      "meaning_checks" : [
+
+      ],
+      "source_language" : "ko",
+      "source_text" : "원문 복사는 계속 사용할 수 있습니다.",
+      "target_behavior_if_same_language" : "preserve_and_copy",
+      "x" : 40,
+      "y" : 295
+    }
+  ],
+  "controls" : {
+    "download_declined" : "copy available; no repeated prompt loop",
+    "engine_failure" : "copy available; local AI failure retains Apple result",
+    "same_language_target" : "rerun monolingual images with target equal to source; preserve all"
+  },
+  "default_target_language" : "ko",
+  "expectation" : "expectations/13_dark.json",
+  "foreground" : "#F1F3F5",
+  "height" : 390,
+  "id" : "13_dark",
+  "image" : "images/13_dark.png",
+  "reading_order" : [
+    "dark_en",
+    "dark_ja",
+    "dark_zh",
+    "dark_ko"
+  ],
+  "source_text" : "Dark mode does not change the original text.\n\n残り時間は 12 秒です。削除しません。\n\n版本 2.4 不需要登录。\n\n원문 복사는 계속 사용할 수 있습니다.",
+  "tags" : [
+    "dark_mode"
+  ],
+  "width" : 1100
+}

@@ -1,0 +1,94 @@
+{
+  "app_execution" : "not_run",
+  "background" : "#FFFFFF",
+  "blocks" : [
+    {
+      "actual_font_runs" : [
+        {
+          "font" : "PingFangTC-Regular",
+          "glyph_count" : 18,
+          "missing_glyphs" : 0
+        },
+        {
+          "font" : "PingFangTC-Regular",
+          "glyph_count" : 22,
+          "missing_glyphs" : 0
+        }
+      ],
+      "bounds_px" : [
+        40,
+        40,
+        391.63200000000001,
+        77.200136184692383
+      ],
+      "copy_required" : true,
+      "expected_action" : "translate",
+      "font" : "PingFangTC-Regular",
+      "font_size_px" : 24,
+      "id" : "zt1",
+      "if_language_pair_unsupported" : "exclude_translation_score; show_unsupported; retain_all_recognized_source_for_copy",
+      "ink_boxes_px" : [
+        [
+          41.728000000000002,
+          45.736051555633537,
+          292.15199999999999,
+          22.176000000000002
+        ],
+        [
+          41.32,
+          89.36011964797973,
+          381.43200000000002,
+          22.152000000000001
+        ]
+      ],
+      "line_boxes_px" : [
+        [
+          40,
+          40,
+          302.75999999999999,
+          33.600068092346191
+        ],
+        [
+          40,
+          83.600068092346191,
+          391.63200000000001,
+          33.600068092346191
+        ]
+      ],
+      "line_spacing_px" : 10,
+      "lines" : [
+        "Hankan 2.4 不會刪除檔案。",
+        "下載大小為 16 GB，而不是 16 MB。"
+      ],
+      "meaning_checks" : [
+        "파일을 삭제하지 않음",
+        "16 GB이며 16 MB가 아님"
+      ],
+      "source_language" : "zh-Hant",
+      "source_text" : "Hankan 2.4 不會刪除檔案。\n下載大小為 16 GB，而不是 16 MB。",
+      "target_behavior_if_same_language" : "preserve_and_copy",
+      "x" : 40,
+      "y" : 40
+    }
+  ],
+  "controls" : {
+    "download_declined" : "copy available; no repeated prompt loop",
+    "engine_failure" : "copy available; local AI failure retains Apple result",
+    "same_language_target" : "rerun monolingual images with target equal to source; preserve all"
+  },
+  "default_target_language" : "ko",
+  "expectation" : "expectations/04_zh_hant.json",
+  "foreground" : "#14202B",
+  "height" : 500,
+  "id" : "04_zh_hant",
+  "image" : "images/04_zh_hant.png",
+  "reading_order" : [
+    "zt1"
+  ],
+  "source_text" : "Hankan 2.4 不會刪除檔案。\n下載大小為 16 GB，而不是 16 MB。",
+  "tags" : [
+    "monolingual",
+    "traditional_chinese"
+  ],
+  "width" : 1100
+}

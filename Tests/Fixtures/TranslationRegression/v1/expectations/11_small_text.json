@@ -1,0 +1,236 @@
+{
+  "app_execution" : "not_run",
+  "background" : "#FFFFFF",
+  "blocks" : [
+    {
+      "actual_font_runs" : [
+        {
+          "font" : "Helvetica",
+          "glyph_count" : 46,
+          "missing_glyphs" : 0
+        }
+      ],
+      "bounds_px" : [
+        40,
+        30,
+        237.90234375,
+        12
+      ],
+      "copy_required" : true,
+      "expected_action" : "translate",
+      "font" : "Helvetica",
+      "font_size_px" : 12,
+      "id" : "small_en",
+      "if_language_pair_unsupported" : "exclude_translation_score; show_unsupported; retain_all_recognized_source_for_copy",
+      "ink_boxes_px" : [
+        [
+          40.966796875,
+          30.3984375,
+          235.8515625,
+          9.08203125
+        ]
+      ],
+      "line_boxes_px" : [
+        [
+          40,
+          30,
+          237.90234375,
+          12
+        ]
+      ],
+      "line_spacing_px" : 10,
+      "lines" : [
+        "Do not delete version 2.4. The limit is 16 GB."
+      ],
+      "meaning_checks" : [
+        "부정·버전·단위 유지"
+      ],
+      "source_language" : "en",
+      "source_text" : "Do not delete version 2.4. The limit is 16 GB.",
+      "target_behavior_if_same_language" : "preserve_and_copy",
+      "x" : 40,
+      "y" : 30
+    },
+    {
+      "actual_font_runs" : [
+        {
+          "font" : "AppleSDGothicNeo-Regular",
+          "glyph_count" : 8,
+          "missing_glyphs" : 0
+        },
+        {
+          "font" : "AppleSDGothicNeo-Regular",
+          "glyph_count" : 3,
+          "missing_glyphs" : 0
+        },
+        {
+          "font" : "AppleSDGothicNeo-Regular",
+          "glyph_count" : 14,
+          "missing_glyphs" : 0
+        }
+      ],
+      "bounds_px" : [
+        40,
+        90,
+        198.37200000000001,
+        14.400029182434082
+      ],
+      "copy_required" : true,
+      "expected_action" : "preserve_same_language",
+      "font" : "AppleSDGothicNeo-Regular",
+      "font_size_px" : 12,
+      "id" : "small_ko",
+      "if_language_pair_unsupported" : "exclude_translation_score; show_unsupported; retain_all_recognized_source_for_copy",
+      "ink_boxes_px" : [
+        [
+          40.335999999999999,
+          91.152021886825565,
+          196.87199999999996,
+          10.619999999999999
+        ]
+      ],
+      "line_boxes_px" : [
+        [
+          40,
+          90,
+          198.37200000000001,
+          14.400029182434082
+        ]
+      ],
+      "line_spacing_px" : 10,
+      "lines" : [
+        "원문은 250 ms 후에도 삭제하지 않습니다."
+      ],
+      "meaning_checks" : [
+
+      ],
+      "source_language" : "ko",
+      "source_text" : "원문은 250 ms 후에도 삭제하지 않습니다.",
+      "target_behavior_if_same_language" : "preserve_and_copy",
+      "x" : 40,
+      "y" : 90
+    },
+    {
+      "actual_font_runs" : [
+        {
+          "font" : "PingFangSC-Regular",
+          "glyph_count" : 17,
+          "missing_glyphs" : 0
+        }
+      ],
+      "bounds_px" : [
+        40,
+        150,
+        169.10399999999998,
+        16.800034046173096
+      ],
+      "copy_required" : true,
+      "expected_action" : "translate",
+      "font" : "PingFangSC-Regular",
+      "font_size_px" : 12,
+      "id" : "small_zh",
+      "if_language_pair_unsupported" : "exclude_translation_score; show_unsupported; retain_all_recognized_source_for_copy",
+      "ink_boxes_px" : [
+        [
+          40.564,
+          152.83202577781677,
+          161.09999999999999,
+          11.82
+        ]
+      ],
+      "line_boxes_px" : [
+        [
+          40,
+          150,
+          169.10399999999998,
+          16.800034046173096
+        ]
+      ],
+      "line_spacing_px" : 10,
+      "lines" : [
+        "不要删除文件，容量为 16 GB。"
+      ],
+      "meaning_checks" : [
+        "파일 삭제 금지",
+        "16 GB"
+      ],
+      "source_language" : "zh-Hans",
+      "source_text" : "不要删除文件，容量为 16 GB。",
+      "target_behavior_if_same_language" : "preserve_and_copy",
+      "x" : 40,
+      "y" : 150
+    },
+    {
+      "actual_font_runs" : [
+        {
+          "font" : "HiraginoSans-W3",
+          "glyph_count" : 16,
+          "missing_glyphs" : 0
+        }
+      ],
+      "bounds_px" : [
+        40,
+        210,
+        190.92000000000002,
+        12.000024318695068
+      ],
+      "copy_required" : true,
+      "expected_action" : "translate",
+      "font" : "HiraginoSans-W3",
+      "font_size_px" : 12,
+      "id" : "small_ja",
+      "if_language_pair_unsupported" : "exclude_translation_score; show_unsupported; retain_all_recognized_source_for_copy",
+      "ink_boxes_px" : [
+        [
+          41.752000000000002,
+          210.44402140045167,
+          181.428,
+          10.98
+        ]
+      ],
+      "line_boxes_px" : [
+        [
+          40,
+          210,
+          190.92000000000002,
+          12.000024318695068
+        ]
+      ],
+      "line_spacing_px" : 10,
+      "lines" : [
+        "ファイルを削除しないでください。"
+      ],
+      "meaning_checks" : [
+        "파일 삭제 금지"
+      ],
+      "source_language" : "ja",
+      "source_text" : "ファイルを削除しないでください。",
+      "target_behavior_if_same_language" : "preserve_and_copy",
+      "x" : 40,
+      "y" : 210
+    }
+  ],
+  "controls" : {
+    "download_declined" : "copy available; no repeated prompt loop",
+    "engine_failure" : "copy available; local AI failure retains Apple result",
+    "same_language_target" : "rerun monolingual images with target equal to source; preserve all"
+  },
+  "default_target_language" : "ko",
+  "expectation" : "expectations/11_small_text.json",
+  "foreground" : "#14202B",
+  "height" : 280,
+  "id" : "11_small_text",
+  "image" : "images/11_small_text.png",
+  "reading_order" : [
+    "small_en",
+    "small_ko",
+    "small_zh",
+    "small_ja"
+  ],
+  "source_text" : "Do not delete version 2.4. The limit is 16 GB.\n\n원문은 250 ms 후에도 삭제하지 않습니다.\n\n不要删除文件，容量为 16 GB。\n\nファイルを削除しないでください。",
+  "tags" : [
+    "small_type",
+    "native_pixels"
+  ],
+  "width" : 640
+}

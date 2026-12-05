@@ -1,0 +1,214 @@
+{
+  "app_execution" : "not_run",
+  "background" : "#FFFFFF",
+  "blocks" : [
+    {
+      "actual_font_runs" : [
+        {
+          "font" : "Helvetica",
+          "glyph_count" : 66,
+          "missing_glyphs" : 0
+        }
+      ],
+      "bounds_px" : [
+        40,
+        35,
+        683.02587890625,
+        23
+      ],
+      "copy_required" : true,
+      "expected_action" : "translate",
+      "font" : "Helvetica",
+      "font_size_px" : 23,
+      "id" : "tech",
+      "if_language_pair_unsupported" : "exclude_translation_score; show_unsupported; retain_all_recognized_source_for_copy",
+      "ink_boxes_px" : [
+        [
+          41.85302734375,
+          35.97705078125,
+          679.09521484375,
+          21.66357421875
+        ]
+      ],
+      "line_boxes_px" : [
+        [
+          40,
+          35,
+          683.02587890625,
+          23
+        ]
+      ],
+      "line_spacing_px" : 10,
+      "lines" : [
+        "Do not retry after HTTP 401. Retry at most 3 times after HTTP 503."
+      ],
+      "meaning_checks" : [
+        "401 이후 재시도 금지",
+        "503 이후 최대 3회"
+      ],
+      "source_language" : "en",
+      "source_text" : "Do not retry after HTTP 401. Retry at most 3 times after HTTP 503.",
+      "target_behavior_if_same_language" : "preserve_and_copy",
+      "x" : 40,
+      "y" : 35
+    },
+    {
+      "actual_font_runs" : [
+        {
+          "font" : "Menlo-Regular",
+          "glyph_count" : 20,
+          "missing_glyphs" : 0
+        },
+        {
+          "font" : "Menlo-Regular",
+          "glyph_count" : 33,
+          "missing_glyphs" : 0
+        },
+        {
+          "font" : "Menlo-Regular",
+          "glyph_count" : 42,
+          "missing_glyphs" : 0
+        }
+      ],
+      "bounds_px" : [
+        40,
+        110,
+        556.294921875,
+        96.828125
+      ],
+      "copy_required" : true,
+      "expected_action" : "preserve_code",
+      "font" : "Menlo-Regular",
+      "font_size_px" : 22,
+      "id" : "code",
+      "if_language_pair_unsupported" : "exclude_translation_score; show_unsupported; retain_all_recognized_source_for_copy",
+      "ink_boxes_px" : [
+        [
+          42.578125,
+          113.6416015625,
+          257.1787109375,
+          19.8515625
+        ],
+        [
+          42.556640625,
+          148.2626953125,
+          429.38671875,
+          20.83984375
+        ],
+        [
+          42.0947265625,
+          184.8603515625,
+          549.0546875,
+          21.35546875
+        ]
+      ],
+      "line_boxes_px" : [
+        [
+          40,
+          110,
+          264.90234375,
+          25.609375
+        ],
+        [
+          40,
+          145.609375,
+          437.0888671875,
+          25.609375
+        ],
+        [
+          40,
+          181.21875,
+          556.294921875,
+          25.609375
+        ]
+      ],
+      "line_spacing_px" : 10,
+      "lines" : [
+        "let timeoutMs = 250;",
+        "if (status === 401) return false;",
+        "const endpoint = \"https://example.com/v2\";"
+      ],
+      "meaning_checks" : [
+
+      ],
+      "source_language" : "en",
+      "source_text" : "let timeoutMs = 250;\nif (status === 401) return false;\nconst endpoint = \"https://example.com/v2\";",
+      "target_behavior_if_same_language" : "preserve_and_copy",
+      "x" : 40,
+      "y" : 110
+    },
+    {
+      "actual_font_runs" : [
+        {
+          "font" : "Helvetica",
+          "glyph_count" : 51,
+          "missing_glyphs" : 0
+        }
+      ],
+      "bounds_px" : [
+        40,
+        255,
+        554.94140625,
+        24
+      ],
+      "copy_required" : true,
+      "expected_action" : "translate",
+      "font" : "Helvetica",
+      "font_size_px" : 24,
+      "id" : "tech2",
+      "if_language_pair_unsupported" : "exclude_translation_score; show_unsupported; retain_all_recognized_source_for_copy",
+      "ink_boxes_px" : [
+        [
+          40.38671875,
+          256.20703125,
+          552.38671875,
+          22.58203125
+        ]
+      ],
+      "line_boxes_px" : [
+        [
+          40,
+          255,
+          554.94140625,
+          24
+        ]
+      ],
+      "line_spacing_px" : 10,
+      "lines" : [
+        "The API accepts UTF-8 text and does not write logs."
+      ],
+      "meaning_checks" : [
+        "UTF-8 텍스트 허용",
+        "로그 기록하지 않음"
+      ],
+      "source_language" : "en",
+      "source_text" : "The API accepts UTF-8 text and does not write logs.",
+      "target_behavior_if_same_language" : "preserve_and_copy",
+      "x" : 40,
+      "y" : 255
+    }
+  ],
+  "controls" : {
+    "download_declined" : "copy available; no repeated prompt loop",
+    "engine_failure" : "copy available; local AI failure retains Apple result",
+    "same_language_target" : "rerun monolingual images with target equal to source; preserve all"
+  },
+  "default_target_language" : "ko",
+  "expectation" : "expectations/08_technical_code.json",
+  "foreground" : "#14202B",
+  "height" : 500,
+  "id" : "08_technical_code",
+  "image" : "images/08_technical_code.png",
+  "reading_order" : [
+    "tech",
+    "code",
+    "tech2"
+  ],
+  "source_text" : "Do not retry after HTTP 401. Retry at most 3 times after HTTP 503.\n\nlet timeoutMs = 250;\nif (status === 401) return false;\nconst endpoint = \"https://example.com/v2\";\n\nThe API accepts UTF-8 text and does not write logs.",
+  "tags" : [
+    "technical",
+    "code",
+    "version_units"
+  ],
+  "width" : 1100
+}

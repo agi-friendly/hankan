@@ -1,0 +1,95 @@
+{
+  "app_execution" : "not_run",
+  "background" : "#FFFFFF",
+  "blocks" : [
+    {
+      "actual_font_runs" : [
+        {
+          "font" : "Helvetica",
+          "glyph_count" : 37,
+          "missing_glyphs" : 0
+        },
+        {
+          "font" : "Helvetica",
+          "glyph_count" : 37,
+          "missing_glyphs" : 0
+        }
+      ],
+      "bounds_px" : [
+        40,
+        40,
+        410.90625,
+        58
+      ],
+      "copy_required" : true,
+      "expected_action" : "translate",
+      "font" : "Helvetica",
+      "font_size_px" : 24,
+      "id" : "en1",
+      "if_language_pair_unsupported" : "exclude_translation_score; show_unsupported; retain_all_recognized_source_for_copy",
+      "ink_boxes_px" : [
+        [
+          41.88671875,
+          41.01953125,
+          398.87109375,
+          22.60546875
+        ],
+        [
+          40.38671875,
+          75.20703125,
+          408.3515625,
+          22.41796875
+        ]
+      ],
+      "line_boxes_px" : [
+        [
+          40,
+          40,
+          402.92578125,
+          24
+        ],
+        [
+          40,
+          74,
+          410.90625,
+          24
+        ]
+      ],
+      "line_spacing_px" : 10,
+      "lines" : [
+        "Hankan 2.4 does not delete your files.",
+        "The delay is 250 ms, not 250 seconds."
+      ],
+      "meaning_checks" : [
+        "파일을 삭제하지 않음",
+        "250 밀리초이며 250초가 아님",
+        "Hankan 2.4 유지"
+      ],
+      "source_language" : "en",
+      "source_text" : "Hankan 2.4 does not delete your files.\nThe delay is 250 ms, not 250 seconds.",
+      "target_behavior_if_same_language" : "preserve_and_copy",
+      "x" : 40,
+      "y" : 40
+    }
+  ],
+  "controls" : {
+    "download_declined" : "copy available; no repeated prompt loop",
+    "engine_failure" : "copy available; local AI failure retains Apple result",
+    "same_language_target" : "rerun monolingual images with target equal to source; preserve all"
+  },
+  "default_target_language" : "ko",
+  "expectation" : "expectations/02_en.json",
+  "foreground" : "#14202B",
+  "height" : 500,
+  "id" : "02_en",
+  "image" : "images/02_en.png",
+  "reading_order" : [
+    "en1"
+  ],
+  "source_text" : "Hankan 2.4 does not delete your files.\nThe delay is 250 ms, not 250 seconds.",
+  "tags" : [
+    "monolingual",
+    "negation"
+  ],
+  "width" : 1100
+}

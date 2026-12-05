@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "status": "proposed_acceptance_criteria_not_measured",
+  "not_an_oracle": "현재 구현·옛 필터·특정 엔진 출력은 정답이 아니다. 원본 합성 콘텐츠와 의미를 기준으로 평가한다.",
+  "categories": {
+    "ocr_source": {
+      "metric": "Unicode NFC 및 CRLF→LF 정규화 후 CER/문자 재현율. 줄바꿈·공백 정규화 점수는 별도 보고.",
+      "standard_gate": "일반 크기 CER ≤1%, 각 블록 문자 재현율 ≥98%. 부정·숫자·단위·버전·식별자 중요 토큰은 100%.",
+      "small_type_gate": "12px 스트레스 사례는 CER ≤5%, 재현율 ≥95%; 중요 토큰 손실은 별도 실패. 일반 크기 점수와 합산하지 않는다.",
+      "copy_gate": "인식된 모든 비어 있지 않은 원문은 번역 제외 여부와 무관하게 복사에 포함. 원문 인식 실패와 복사 파이프라인 누락을 분리.",
+      "exact_checks": "이메일·URL·@handle·코드의 기호/대소문자/숫자는 정확 비교. 번역문에는 이 규칙을 일반화하지 않는다."
+    },
+    "reading_order": {
+      "gate": "reading_order의 선후관계 100%, 각 블록 내부 line 순서 100%; 다단은 왼쪽 열 위→아래, 다음 오른쪽 열. 공백만 다르면 별도 형식 차이로 보고.",
+      "mapping": "OCR 박스 분할·합침은 허용. 텍스트 대응을 먼저 정한 뒤 블록별 OCR 박스 union과 순서를 평가."
+    },
+    "geometry": {
+      "coordinates": "PNG 픽셀, 좌상단 원점. actual image dimensions와 scale로 변환, macOS point와 혼용 금지.",
+      "ground_truth": "bounds_px는 타이포그래피 상자, ink_boxes_px는 실제 글리프 잉크. OCR의 느슨한 박스와 잉크를 동일한 것으로 가정하지 않는다.",
+      "gate": "텍스트 대응 후 블록 잉크 union 대비 OCR union IoU ≥0.70; 중심 오차 ≤max(3px, font_size_px*0.25). 회전 없음. 단일 줄·12px 사례는 경계 오차와 포함률도 함께 보고.",
+      "critical": "다른 블록과 잘못 매칭되면 실패. 좌표 평가에서 이미지 크기 초과·음수 크기 허용 안 함."
+    },
+    "eligibility": {
+      "gate": "expected_action=translate인 지원 언어쌍 문장은 100% 대상. same-language, standalone identifiers, code, uncertain single product name은 유지.",
+      "inline_links": "문장 안 링크·이메일·멘션 때문에 본문 전체가 빠지면 회귀 후보. 본문 번역과 식별자 보존을 함께 평가.",
+      "mixed": "서로 다른 언어를 한 언어로 강제하지 않는다. 혼합 문장도 의미 있는 본문이면 처리 또는 명시적 불확실 안내. 자동 제외를 정답으로 고정하지 않는다."
+    },
+    "translation_meaning": {
+      "comparison": "문자열 완전 일치 금지. Apple/Gemma 각각 의미 체크리스트로 평가하고 허용되는 의역을 인정한다.",
+      "scale": {
+        "2": "의미와 모든 중요 제약 보존",
+        "1": "의미는 대체로 유지하나 비핵심 뉘앙스 손실",
+        "0": "부정 반전, 숫자/단위/버전/고유명사 훼손, 환각, 핵심 누락"
+      },
+      "gate": "각 meaning_check 충족, 중요 오류 0개; 블록 평균 ≥1.8/2. 판정자는 이유와 해당 구간을 기록.",
+      "unsupported": "실제 엔진 언어쌍 조회에서 미지원이면 translation_meaning 분모에서 제외(0점 처리 금지). 안내와 원문 복사는 별도 필수 평가. 목록을 못 조회하면 unknown으로 남기며 unsupported로 단정 금지."
+    },
+    "display": {
+      "gate": "원위치 매핑 정확; 글자가 이웃 블록의 잉크를 덮지 않음; 오버플로는 상세 보기로 전문 제공; 원문 전환·복사 가능.",
+      "fixed_render": "fixed_render_inputs.json은 엔진 출력 비교용이 아닌 고정 렌더러 입력. 번역문 전체가 상세 보기/복사에서 손실 없이 나오고 이웃이 보이는지 확인.",
+      "scale": "displayScale=1과 2 별도. PNG 원본 pixel geometry는 불변."
+    },
+    "failure_behavior": {
+      "gate": "미지원/다운로드 거절/오프라인/번역 실패에도 인식 원문 복사 가능. 반복 팩 요청 루프 없음. 로컬 AI 재번역 실패가 성공한 Apple 결과를 지우지 않음."
+    }
+  },
+  "reporting": "각 카테고리 따로 pass/fail/not_run/unsupported/unknown. 하나의 총점으로 중요 회귀를 숨기지 않는다."
+}

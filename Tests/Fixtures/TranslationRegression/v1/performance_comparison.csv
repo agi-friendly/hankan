@@ -1,0 +1,9 @@
+experiment,condition,temperature,trial,engine,strategy,model,source,target,image_sha256,os,app_commit,hardware,display_scale,input_mode,cache_state,power_thermal,valid_12_blocks,timing_method,t_selection_complete_ms,t_ocr_complete_ms,t_first_translation_visible_ms,t_last_translation_visible_ms,ocr_ms,first_end_to_end_ms,all_end_to_end_ms,first_after_ocr_ms,all_after_ocr_ms,status,notes
+primary_progressive,sequential,process_cold,1,Apple,,,en,ko,,,,,,,unknown,,,,,,,,,,,,,not_run,
+primary_progressive,sequential,warm,1,Apple,,,en,ko,,,,,,,unknown,,,,,,,,,,,,,not_run,
+primary_progressive,batch,process_cold,1,Apple,,,en,ko,,,,,,,unknown,,,,,,,,,,,,,not_run,
+primary_progressive,batch,warm,1,Apple,,,en,ko,,,,,,,unknown,,,,,,,,,,,,,not_run,
+separate_atomic_ux,sequential,process_cold,1,Apple,,,en,ko,,,,,,,unknown,,,,,,,,,,,,,not_run,
+separate_atomic_ux,sequential,warm,1,Apple,,,en,ko,,,,,,,unknown,,,,,,,,,,,,,not_run,
+separate_atomic_ux,batch,process_cold,1,Apple,,,en,ko,,,,,,,unknown,,,,,,,,,,,,,not_run,
+separate_atomic_ux,batch,warm,1,Apple,,,en,ko,,,,,,,unknown,,,,,,,,,,,,,not_run,

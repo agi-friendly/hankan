@@ -35,3 +35,5 @@ Space로 원문과 번역을 전환하고, 문단을 클릭해 전체 번역을 
 [검증 범위와 남은 실기 절차](docs/M1-verification.md)를 참고하세요. 일반 앱에는 원문·이미지 보고서를 출력하는 CLI 진단 경로를 넣지 않습니다. 기존 진단 옵션은 `SCREEN_TRANSLATE_DIAGNOSTICS=1`로 명시적으로 빌드한 개발용 앱에서만 사용할 수 있습니다.
 
 [MIT 라이선스](LICENSE)
+
+고정된 다국어 합성 이미지 17개와 기대값은 [번역 회귀 자료](Tests/Fixtures/TranslationRegression/v1/README.md), 재생성 방법은 [fixture 도구](Tools/RegressionFixtures/README.md), 테스트 전용 리소스 연결 및 확인 범위는 [검증 기록](docs/regression-fixtures.md)에 있습니다. 제품 앱에는 포함하지 않습니다.

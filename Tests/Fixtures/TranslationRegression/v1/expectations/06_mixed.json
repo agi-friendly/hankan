@@ -1,0 +1,279 @@
+{
+  "app_execution" : "not_run",
+  "background" : "#FFFFFF",
+  "blocks" : [
+    {
+      "actual_font_runs" : [
+        {
+          "font" : "Helvetica",
+          "glyph_count" : 48,
+          "missing_glyphs" : 0
+        }
+      ],
+      "bounds_px" : [
+        40,
+        35,
+        521.671875,
+        24
+      ],
+      "copy_required" : true,
+      "expected_action" : "translate",
+      "font" : "Helvetica",
+      "font_size_px" : 24,
+      "id" : "mix_en",
+      "if_language_pair_unsupported" : "exclude_translation_score; show_unsupported; retain_all_recognized_source_for_copy",
+      "ink_boxes_px" : [
+        [
+          40.38671875,
+          36.20703125,
+          519.1171875,
+          22.58203125
+        ]
+      ],
+      "line_boxes_px" : [
+        [
+          40,
+          35,
+          521.671875,
+          24
+        ]
+      ],
+      "line_spacing_px" : 10,
+      "lines" : [
+        "The backup is optional. Do not upload the image."
+      ],
+      "meaning_checks" : [
+        "백업은 선택 사항",
+        "이미지 업로드 금지"
+      ],
+      "source_language" : "en",
+      "source_text" : "The backup is optional. Do not upload the image.",
+      "target_behavior_if_same_language" : "preserve_and_copy",
+      "x" : 40,
+      "y" : 35
+    },
+    {
+      "actual_font_runs" : [
+        {
+          "font" : "AppleSDGothicNeo-Regular",
+          "glyph_count" : 25,
+          "missing_glyphs" : 0
+        }
+      ],
+      "bounds_px" : [
+        40,
+        105,
+        431.42399999999992,
+        28.800058364868164
+      ],
+      "copy_required" : true,
+      "expected_action" : "preserve_same_language",
+      "font" : "AppleSDGothicNeo-Regular",
+      "font_size_px" : 24,
+      "id" : "mix_ko",
+      "if_language_pair_unsupported" : "exclude_translation_score; show_unsupported; retain_all_recognized_source_for_copy",
+      "ink_boxes_px" : [
+        [
+          40.816000000000003,
+          107.30404377365113,
+          428.27999999999997,
+          21.239999999999998
+        ]
+      ],
+      "line_boxes_px" : [
+        [
+          40,
+          105,
+          431.42399999999992,
+          28.800058364868164
+        ]
+      ],
+      "line_spacing_px" : 10,
+      "lines" : [
+        "한국어 원문은 번역하지 않고 복사에 남깁니다."
+      ],
+      "meaning_checks" : [
+
+      ],
+      "source_language" : "ko",
+      "source_text" : "한국어 원문은 번역하지 않고 복사에 남깁니다.",
+      "target_behavior_if_same_language" : "preserve_and_copy",
+      "x" : 40,
+      "y" : 105
+    },
+    {
+      "actual_font_runs" : [
+        {
+          "font" : "PingFangSC-Regular",
+          "glyph_count" : 14,
+          "missing_glyphs" : 0
+        }
+      ],
+      "bounds_px" : [
+        40,
+        175,
+        336,
+        33.600068092346191
+      ],
+      "copy_required" : true,
+      "expected_action" : "translate",
+      "font" : "PingFangSC-Regular",
+      "font_size_px" : 24,
+      "id" : "mix_zh",
+      "if_language_pair_unsupported" : "exclude_translation_score; show_unsupported; retain_all_recognized_source_for_copy",
+      "ink_boxes_px" : [
+        [
+          42.207999999999998,
+          180.66405155563353,
+          318.91199999999998,
+          23.640000000000001
+        ]
+      ],
+      "line_boxes_px" : [
+        [
+          40,
+          175,
+          336,
+          33.600068092346191
+        ]
+      ],
+      "line_spacing_px" : 10,
+      "lines" : [
+        "图片只在本机处理，不会上传。"
+      ],
+      "meaning_checks" : [
+        "기기 내 처리",
+        "업로드하지 않음"
+      ],
+      "source_language" : "zh-Hans",
+      "source_text" : "图片只在本机处理，不会上传。",
+      "target_behavior_if_same_language" : "preserve_and_copy",
+      "x" : 40,
+      "y" : 175
+    },
+    {
+      "actual_font_runs" : [
+        {
+          "font" : "HiraginoSans-W3",
+          "glyph_count" : 20,
+          "missing_glyphs" : 0
+        }
+      ],
+      "bounds_px" : [
+        40,
+        245,
+        480,
+        24.000048637390137
+      ],
+      "copy_required" : true,
+      "expected_action" : "translate",
+      "font" : "HiraginoSans-W3",
+      "font_size_px" : 24,
+      "id" : "mix_ja",
+      "if_language_pair_unsupported" : "exclude_translation_score; show_unsupported; retain_all_recognized_source_for_copy",
+      "ink_boxes_px" : [
+        [
+          41.415999999999997,
+          245.93604280090332,
+          463.10399999999998,
+          22.056000000000001
+        ]
+      ],
+      "line_boxes_px" : [
+        [
+          40,
+          245,
+          480,
+          24.000048637390137
+        ]
+      ],
+      "line_spacing_px" : 10,
+      "lines" : [
+        "画像は端末内で処理され、送信されません。"
+      ],
+      "meaning_checks" : [
+        "기기 내 처리",
+        "전송하지 않음"
+      ],
+      "source_language" : "ja",
+      "source_text" : "画像は端末内で処理され、送信されません。",
+      "target_behavior_if_same_language" : "preserve_and_copy",
+      "x" : 40,
+      "y" : 245
+    },
+    {
+      "actual_font_runs" : [
+        {
+          "font" : "HiraginoSans-W3",
+          "glyph_count" : 31,
+          "missing_glyphs" : 0
+        }
+      ],
+      "bounds_px" : [
+        40,
+        315,
+        527.39999999999998,
+        24.000048637390137
+      ],
+      "copy_required" : true,
+      "expected_action" : "translate",
+      "font" : "HiraginoSans-W3",
+      "font_size_px" : 24,
+      "id" : "mix_sentence",
+      "if_language_pair_unsupported" : "exclude_translation_score; show_unsupported; retain_all_recognized_source_for_copy",
+      "ink_boxes_px" : [
+        [
+          40.840000000000003,
+          315.98404280090335,
+          511.08000000000004,
+          22.128
+        ]
+      ],
+      "line_boxes_px" : [
+        [
+          40,
+          315,
+          527.39999999999998,
+          24.000048637390137
+        ]
+      ],
+      "line_spacing_px" : 10,
+      "lines" : [
+        "新機能 Hankan 2.4 は 16 GB でも動作します。"
+      ],
+      "meaning_checks" : [
+        "Hankan 2.4가 16 GB에서도 동작",
+        "라틴 문자가 섞였다고 본문 전체를 제외하면 회귀 후보"
+      ],
+      "source_language" : "ja",
+      "source_text" : "新機能 Hankan 2.4 は 16 GB でも動作します。",
+      "target_behavior_if_same_language" : "preserve_and_copy",
+      "x" : 40,
+      "y" : 315
+    }
+  ],
+  "controls" : {
+    "download_declined" : "copy available; no repeated prompt loop",
+    "engine_failure" : "copy available; local AI failure retains Apple result",
+    "same_language_target" : "rerun monolingual images with target equal to source; preserve all"
+  },
+  "default_target_language" : "ko",
+  "expectation" : "expectations/06_mixed.json",
+  "foreground" : "#14202B",
+  "height" : 430,
+  "id" : "06_mixed",
+  "image" : "images/06_mixed.png",
+  "reading_order" : [
+    "mix_en",
+    "mix_ko",
+    "mix_zh",
+    "mix_ja",
+    "mix_sentence"
+  ],
+  "source_text" : "The backup is optional. Do not upload the image.\n\n한국어 원문은 번역하지 않고 복사에 남깁니다.\n\n图片只在本机处理，不会上传。\n\n画像は端末内で処理され、送信されません。\n\n新機能 Hankan 2.4 は 16 GB でも動作します。",
+  "tags" : [
+    "mixed_languages",
+    "mixed_script_sentence"
+  ],
+  "width" : 1100
+}

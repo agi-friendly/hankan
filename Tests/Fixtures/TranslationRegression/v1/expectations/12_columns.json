@@ -1,0 +1,300 @@
+{
+  "app_execution" : "not_run",
+  "background" : "#FFFFFF",
+  "blocks" : [
+    {
+      "actual_font_runs" : [
+        {
+          "font" : "Helvetica",
+          "glyph_count" : 27,
+          "missing_glyphs" : 0
+        },
+        {
+          "font" : "Helvetica",
+          "glyph_count" : 24,
+          "missing_glyphs" : 0
+        }
+      ],
+      "bounds_px" : [
+        35,
+        40,
+        240.43359375,
+        52
+      ],
+      "copy_required" : true,
+      "expected_action" : "translate",
+      "font" : "Helvetica",
+      "font_size_px" : 21,
+      "id" : "left1",
+      "if_language_pair_unsupported" : "exclude_translation_score; show_unsupported; retain_all_recognized_source_for_copy",
+      "ink_boxes_px" : [
+        [
+          36.79443359375,
+          40.89208984375,
+          236.7421875,
+          19.65673828125
+        ],
+        [
+          36.69189453125,
+          72.05615234375,
+          231.0615234375,
+          19.49267578125
+        ]
+      ],
+      "line_boxes_px" : [
+        [
+          35,
+          40,
+          240.43359375,
+          21
+        ],
+        [
+          35,
+          71,
+          234.650390625,
+          21
+        ]
+      ],
+      "line_spacing_px" : 10,
+      "lines" : [
+        "First, keep the source file.",
+        "Do not erase the backup."
+      ],
+      "meaning_checks" : [
+        "원본 유지",
+        "백업 삭제 금지"
+      ],
+      "source_language" : "en",
+      "source_text" : "First, keep the source file.\nDo not erase the backup.",
+      "target_behavior_if_same_language" : "preserve_and_copy",
+      "x" : 35,
+      "y" : 40
+    },
+    {
+      "actual_font_runs" : [
+        {
+          "font" : "Helvetica",
+          "glyph_count" : 24,
+          "missing_glyphs" : 0
+        },
+        {
+          "font" : "Helvetica",
+          "glyph_count" : 21,
+          "missing_glyphs" : 0
+        }
+      ],
+      "bounds_px" : [
+        35,
+        190,
+        231.11279296875,
+        52
+      ],
+      "copy_required" : true,
+      "expected_action" : "translate",
+      "font" : "Helvetica",
+      "font_size_px" : 21,
+      "id" : "left2",
+      "if_language_pair_unsupported" : "exclude_translation_score; show_unsupported; retain_all_recognized_source_for_copy",
+      "ink_boxes_px" : [
+        [
+          35.984375,
+          190.697265625,
+          228.2314453125,
+          18.59033203125
+        ],
+        [
+          35.33837890625,
+          222.05615234375,
+          193.87060546875,
+          19.61572265625
+        ]
+      ],
+      "line_boxes_px" : [
+        [
+          35,
+          190,
+          231.11279296875,
+          21
+        ],
+        [
+          35,
+          221,
+          196.10595703125,
+          21
+        ]
+      ],
+      "line_spacing_px" : 10,
+      "lines" : [
+        "Second, wait for 250 ms.",
+        "Then copy the result."
+      ],
+      "meaning_checks" : [
+        "250 ms 대기 후 복사"
+      ],
+      "source_language" : "en",
+      "source_text" : "Second, wait for 250 ms.\nThen copy the result.",
+      "target_behavior_if_same_language" : "preserve_and_copy",
+      "x" : 35,
+      "y" : 190
+    },
+    {
+      "actual_font_runs" : [
+        {
+          "font" : "Helvetica",
+          "glyph_count" : 30,
+          "missing_glyphs" : 0
+        },
+        {
+          "font" : "Helvetica",
+          "glyph_count" : 24,
+          "missing_glyphs" : 0
+        }
+      ],
+      "bounds_px" : [
+        580,
+        40,
+        267.298828125,
+        52
+      ],
+      "copy_required" : true,
+      "expected_action" : "translate",
+      "font" : "Helvetica",
+      "font_size_px" : 21,
+      "id" : "right1",
+      "if_language_pair_unsupported" : "exclude_translation_score; show_unsupported; retain_all_recognized_source_for_copy",
+      "ink_boxes_px" : [
+        [
+          581.79443359375,
+          41.05615234375,
+          263.607421875,
+          18.2314453125
+        ],
+        [
+          580.533203125,
+          72.107421875,
+          208.88232421875,
+          19.44140625
+        ]
+      ],
+      "line_boxes_px" : [
+        [
+          580,
+          40,
+          267.298828125,
+          21
+        ],
+        [
+          580,
+          71,
+          211.3125,
+          21
+        ]
+      ],
+      "line_spacing_px" : 10,
+      "lines" : [
+        "First, read the release notes.",
+        "Version 2.4 is optional."
+      ],
+      "meaning_checks" : [
+        "릴리스 정보 먼저 읽기",
+        "2.4는 선택 사항"
+      ],
+      "source_language" : "en",
+      "source_text" : "First, read the release notes.\nVersion 2.4 is optional.",
+      "target_behavior_if_same_language" : "preserve_and_copy",
+      "x" : 580,
+      "y" : 40
+    },
+    {
+      "actual_font_runs" : [
+        {
+          "font" : "Helvetica",
+          "glyph_count" : 28,
+          "missing_glyphs" : 0
+        },
+        {
+          "font" : "Helvetica",
+          "glyph_count" : 29,
+          "missing_glyphs" : 0
+        }
+      ],
+      "bounds_px" : [
+        580,
+        190,
+        278.99853515625,
+        52
+      ],
+      "copy_required" : true,
+      "expected_action" : "translate",
+      "font" : "Helvetica",
+      "font_size_px" : 21,
+      "id" : "right2",
+      "if_language_pair_unsupported" : "exclude_translation_score; show_unsupported; retain_all_recognized_source_for_copy",
+      "ink_boxes_px" : [
+        [
+          580.984375,
+          190.697265625,
+          271.41064453125,
+          19.974609375
+        ],
+        [
+          581.69189453125,
+          222.05615234375,
+          275.40966796875,
+          19.75927734375
+        ]
+      ],
+      "line_boxes_px" : [
+        [
+          580,
+          190,
+          274.2919921875,
+          21
+        ],
+        [
+          580,
+          221,
+          278.99853515625,
+          21
+        ]
+      ],
+      "line_spacing_px" : 10,
+      "lines" : [
+        "Second, verify the checksum.",
+        "Do not upload private images."
+      ],
+      "meaning_checks" : [
+        "체크섬 확인",
+        "개인 이미지 업로드 금지"
+      ],
+      "source_language" : "en",
+      "source_text" : "Second, verify the checksum.\nDo not upload private images.",
+      "target_behavior_if_same_language" : "preserve_and_copy",
+      "x" : 580,
+      "y" : 190
+    }
+  ],
+  "controls" : {
+    "download_declined" : "copy available; no repeated prompt loop",
+    "engine_failure" : "copy available; local AI failure retains Apple result",
+    "same_language_target" : "rerun monolingual images with target equal to source; preserve all"
+  },
+  "default_target_language" : "ko",
+  "expectation" : "expectations/12_columns.json",
+  "foreground" : "#14202B",
+  "height" : 350,
+  "id" : "12_columns",
+  "image" : "images/12_columns.png",
+  "reading_order" : [
+    "left1",
+    "left2",
+    "right1",
+    "right2"
+  ],
+  "source_text" : "First, keep the source file.\nDo not erase the backup.\n\nSecond, wait for 250 ms.\nThen copy the result.\n\nFirst, read the release notes.\nVersion 2.4 is optional.\n\nSecond, verify the checksum.\nDo not upload private images.",
+  "tags" : [
+    "two_columns",
+    "column_major_reading"
+  ],
+  "width" : 1100
+}

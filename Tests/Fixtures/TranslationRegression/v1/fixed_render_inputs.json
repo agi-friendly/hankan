@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "image": "images/15_overflow.png",
+  "expectation": "expectations/15_overflow.json",
+  "purpose": "Deterministic long Korean renderer input, NOT a reference translation. General app cannot import this JSON.",
+  "source_language": "en",
+  "target_language": "ko",
+  "image_size_px": [
+    620,
+    180
+  ],
+  "variants": [
+    {
+      "id": "scale_1",
+      "displayScale": 1
+    },
+    {
+      "id": "scale_2",
+      "displayScale": 2
+    }
+  ],
+  "translations": [
+    {
+      "paragraph": {
+        "id": 0,
+        "fixture_block_id": "overflow",
+        "source": "Keep the file.",
+        "sourceLanguage": "en",
+        "bounds": [
+          30,
+          35,
+          116.748046875,
+          20
+        ],
+        "lineBounds": [
+          [
+            30,
+            35,
+            116.748046875,
+            20
+          ]
+        ]
+      },
+      "text": "Hankan 시험판 2.4는 파일을 삭제하지 않습니다. 처리 시간은 250 ms이며 용량은 16 GB입니다. Hankan 시험판 2.4는 파일을 삭제하지 않습니다. 처리 시간은 250 ms이며 용량은 16 GB입니다. Hankan 시험판 2.4는 파일을 삭제하지 않습니다. 처리 시간은 250 ms이며 용량은 16 GB입니다. Hankan 시험판 2.4는 파일을 삭제하지 않습니다. 처리 시간은 250 ms이며 용량은 16 GB입니다. Hankan 시험판 2.4는 파일을 삭제하지 않습니다. 처리 시간은 250 ms이며 용량은 16 GB입니다. Hankan 시험판 2.4는 파일을 삭제하지 않습니다. 처리 시간은 250 ms이며 용량은 16 GB입니다. Hankan 시험판 2.4는 파일을 삭제하지 않습니다. 처리 시간은 250 ms이며 용량은 16 GB입니다. Hankan 시험판 2.4는 파일을 삭제하지 않습니다. 처리 시간은 250 ms이며 용량은 16 GB입니다. OVERFLOW-END-927"
+    }
+  ],
+  "must_keep_visible": [
+    "neighbor"
+  ],
+  "expected_overflow_ids": [
+    0
+  ],
+  "detail_full_text": "Hankan 시험판 2.4는 파일을 삭제하지 않습니다. 처리 시간은 250 ms이며 용량은 16 GB입니다. Hankan 시험판 2.4는 파일을 삭제하지 않습니다. 처리 시간은 250 ms이며 용량은 16 GB입니다. Hankan 시험판 2.4는 파일을 삭제하지 않습니다. 처리 시간은 250 ms이며 용량은 16 GB입니다. Hankan 시험판 2.4는 파일을 삭제하지 않습니다. 처리 시간은 250 ms이며 용량은 16 GB입니다. Hankan 시험판 2.4는 파일을 삭제하지 않습니다. 처리 시간은 250 ms이며 용량은 16 GB입니다. Hankan 시험판 2.4는 파일을 삭제하지 않습니다. 처리 시간은 250 ms이며 용량은 16 GB입니다. Hankan 시험판 2.4는 파일을 삭제하지 않습니다. 처리 시간은 250 ms이며 용량은 16 GB입니다. Hankan 시험판 2.4는 파일을 삭제하지 않습니다. 처리 시간은 250 ms이며 용량은 16 GB입니다. OVERFLOW-END-927",
+  "detail_full_text_sha256": "b3a879e624800c2e038206426c6b056992fde7d9b7262b8a3c6fb2e750e46d61",
+  "checks": [
+    "Full text available in details and copy, including OVERFLOW-END-927",
+    "Neighbor ink must remain unobscured",
+    "If even overflow hint cannot fit, preserve source and provide another full-text access route"
+  ],
+  "execution": "not_run"
+}

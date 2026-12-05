@@ -2,3 +2,8 @@
 .DS_Store
 /.build/
 /.swiftpm/
+
+/Tools/RegressionFixtures/__pycache__/
+/Tests/Fixtures/**/*.zip
+/Tests/Fixtures/**/*.log
+/Tests/Fixtures/**/archive-validation.json

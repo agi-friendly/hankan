@@ -1,0 +1,125 @@
+{
+  "app_execution" : "not_run",
+  "background" : "#FFFFFF",
+  "blocks" : [
+    {
+      "actual_font_runs" : [
+        {
+          "font" : "Helvetica",
+          "glyph_count" : 13,
+          "missing_glyphs" : 0
+        }
+      ],
+      "bounds_px" : [
+        30,
+        35,
+        116.748046875,
+        20
+      ],
+      "copy_required" : true,
+      "expected_action" : "translate",
+      "font" : "Helvetica",
+      "font_size_px" : 20,
+      "id" : "overflow",
+      "if_language_pair_unsupported" : "exclude_translation_score; show_unsupported; retain_all_recognized_source_for_copy",
+      "ink_boxes_px" : [
+        [
+          31.5234375,
+          35.849609375,
+          113.41796875,
+          18.720703125
+        ]
+      ],
+      "line_boxes_px" : [
+        [
+          30,
+          35,
+          116.748046875,
+          20
+        ]
+      ],
+      "line_spacing_px" : 10,
+      "lines" : [
+        "Keep the file."
+      ],
+      "meaning_checks" : [
+        "파일 유지"
+      ],
+      "source_language" : "en",
+      "source_text" : "Keep the file.",
+      "target_behavior_if_same_language" : "preserve_and_copy",
+      "x" : 30,
+      "y" : 35
+    },
+    {
+      "actual_font_runs" : [
+        {
+          "font" : "Helvetica",
+          "glyph_count" : 32,
+          "missing_glyphs" : 0
+        }
+      ],
+      "bounds_px" : [
+        30,
+        100,
+        279.00390625,
+        20
+      ],
+      "copy_required" : true,
+      "expected_action" : "translate",
+      "font" : "Helvetica",
+      "font_size_px" : 20,
+      "id" : "neighbor",
+      "if_language_pair_unsupported" : "exclude_translation_score; show_unsupported; retain_all_recognized_source_for_copy",
+      "ink_boxes_px" : [
+        [
+          30.322265625,
+          101.005859375,
+          276.875,
+          18.818359375
+        ]
+      ],
+      "line_boxes_px" : [
+        [
+          30,
+          100,
+          279.00390625,
+          20
+        ]
+      ],
+      "line_spacing_px" : 10,
+      "lines" : [
+        "This neighbor must stay visible."
+      ],
+      "meaning_checks" : [
+        "이웃 문단을 가리면 실패"
+      ],
+      "source_language" : "en",
+      "source_text" : "This neighbor must stay visible.",
+      "target_behavior_if_same_language" : "preserve_and_copy",
+      "x" : 30,
+      "y" : 100
+    }
+  ],
+  "controls" : {
+    "download_declined" : "copy available; no repeated prompt loop",
+    "engine_failure" : "copy available; local AI failure retains Apple result",
+    "same_language_target" : "rerun monolingual images with target equal to source; preserve all"
+  },
+  "default_target_language" : "ko",
+  "expectation" : "expectations/15_overflow.json",
+  "foreground" : "#14202B",
+  "height" : 180,
+  "id" : "15_overflow",
+  "image" : "images/15_overflow.png",
+  "reading_order" : [
+    "overflow",
+    "neighbor"
+  ],
+  "source_text" : "Keep the file.\n\nThis neighbor must stay visible.",
+  "tags" : [
+    "fixed_render_input",
+    "overflow"
+  ],
+  "width" : 620
+}

@@ -1,0 +1,181 @@
+{
+  "app_execution" : "not_run",
+  "background" : "#FFFFFF",
+  "blocks" : [
+    {
+      "actual_font_runs" : [
+        {
+          "font" : "Helvetica",
+          "glyph_count" : 55,
+          "missing_glyphs" : 0
+        }
+      ],
+      "bounds_px" : [
+        40,
+        40,
+        589.6875,
+        24
+      ],
+      "copy_required" : true,
+      "expected_action" : "translate",
+      "font" : "Helvetica",
+      "font_size_px" : 24,
+      "id" : "link",
+      "if_language_pair_unsupported" : "exclude_translation_score; show_unsupported; retain_all_recognized_source_for_copy",
+      "ink_boxes_px" : [
+        [
+          41.93359375,
+          41.20703125,
+          585.5859375,
+          22.58203125
+        ]
+      ],
+      "line_boxes_px" : [
+        [
+          40,
+          40,
+          589.6875,
+          24
+        ]
+      ],
+      "line_spacing_px" : 10,
+      "lines" : [
+        "Do not open https://example.com/delete during the test."
+      ],
+      "meaning_checks" : [
+        "시험 중 해당 링크 열지 말라는 부정 유지",
+        "URL은 정확히 보존",
+        "문장 전체 제외는 회귀 후보"
+      ],
+      "source_language" : "en",
+      "source_text" : "Do not open https://example.com/delete during the test.",
+      "target_behavior_if_same_language" : "preserve_and_copy",
+      "x" : 40,
+      "y" : 40
+    },
+    {
+      "actual_font_runs" : [
+        {
+          "font" : "Helvetica",
+          "glyph_count" : 60,
+          "missing_glyphs" : 0
+        }
+      ],
+      "bounds_px" : [
+        40,
+        140,
+        675.421875,
+        24
+      ],
+      "copy_required" : true,
+      "expected_action" : "translate",
+      "font" : "Helvetica",
+      "font_size_px" : 24,
+      "id" : "mail",
+      "if_language_pair_unsupported" : "exclude_translation_score; show_unsupported; retain_all_recognized_source_for_copy",
+      "ink_boxes_px" : [
+        [
+          41.125,
+          140.796875,
+          672.12890625,
+          22.9921875
+        ]
+      ],
+      "line_boxes_px" : [
+        [
+          40,
+          140,
+          675.421875,
+          24
+        ]
+      ],
+      "line_spacing_px" : 10,
+      "lines" : [
+        "Send the report to qa@example.com, but do not attach images."
+      ],
+      "meaning_checks" : [
+        "합성 주소에 보고서 전송",
+        "이미지 첨부 금지",
+        "이메일 때문에 본문 제외 금지"
+      ],
+      "source_language" : "en",
+      "source_text" : "Send the report to qa@example.com, but do not attach images.",
+      "target_behavior_if_same_language" : "preserve_and_copy",
+      "x" : 40,
+      "y" : 140
+    },
+    {
+      "actual_font_runs" : [
+        {
+          "font" : "Helvetica",
+          "glyph_count" : 49,
+          "missing_glyphs" : 0
+        }
+      ],
+      "bounds_px" : [
+        40,
+        240,
+        572.71875,
+        24
+      ],
+      "copy_required" : true,
+      "expected_action" : "translate",
+      "font" : "Helvetica",
+      "font_size_px" : 24,
+      "id" : "mention",
+      "if_language_pair_unsupported" : "exclude_translation_score; show_unsupported; retain_all_recognized_source_for_copy",
+      "ink_boxes_px" : [
+        [
+          40.3515625,
+          240.796875,
+          570.19921875,
+          22.9921875
+        ]
+      ],
+      "line_boxes_px" : [
+        [
+          40,
+          240,
+          572.71875,
+          24
+        ]
+      ],
+      "line_spacing_px" : 10,
+      "lines" : [
+        "Ask @synthetic_user to keep Hankan 2.4 unchanged."
+      ],
+      "meaning_checks" : [
+        "사용자에게 Hankan 2.4 유지 요청",
+        "멘션 보존",
+        "멘션 때문에 본문 제외 금지"
+      ],
+      "source_language" : "en",
+      "source_text" : "Ask @synthetic_user to keep Hankan 2.4 unchanged.",
+      "target_behavior_if_same_language" : "preserve_and_copy",
+      "x" : 40,
+      "y" : 240
+    }
+  ],
+  "controls" : {
+    "download_declined" : "copy available; no repeated prompt loop",
+    "engine_failure" : "copy available; local AI failure retains Apple result",
+    "same_language_target" : "rerun monolingual images with target equal to source; preserve all"
+  },
+  "default_target_language" : "ko",
+  "expectation" : "expectations/10_inline_links.json",
+  "foreground" : "#14202B",
+  "height" : 500,
+  "id" : "10_inline_links",
+  "image" : "images/10_inline_links.png",
+  "reading_order" : [
+    "link",
+    "mail",
+    "mention"
+  ],
+  "source_text" : "Do not open https://example.com/delete during the test.\n\nSend the report to qa@example.com, but do not attach images.\n\nAsk @synthetic_user to keep Hankan 2.4 unchanged.",
+  "tags" : [
+    "inline_identifiers",
+    "regression_candidate"
+  ],
+  "width" : 1100
+}
