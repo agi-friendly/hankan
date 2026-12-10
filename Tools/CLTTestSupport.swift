@@ -30,6 +30,9 @@ func XCTUnwrap<T>(_ value: T?, file: StaticString = #filePath, line: UInt = #lin
 struct CLTTests {
     @MainActor static func main() async throws {
         let tests = HankanTests()
+        try tests.testLiveTranslationRejectsLateResultsAndKeepsExactMatches()
+        tests.testLiveRegionKeepsSecondaryDisplayCoordinatesAndRetinaScaleSeparate()
+        await tests.testLiveAppleEngineDoesNotRequestUninstalledLanguagePack()
         print("CHECK results", terminator: "\n"); fflush(stdout)
         tests.testResultVersionsAndFallback()
         print("CHECK crop", terminator: "\n"); fflush(stdout)
@@ -49,6 +52,6 @@ struct CLTTests {
         try fixtures.testManifestImagesAndExpectationsLoadFromTestResources()
         try fixtures.testSpeedFixtureHasExactlyTwelveEnglishParagraphs()
         try fixtures.testInlineLinkPolicyAndFixedOverflowInputLoad()
-        print("PASS: 12 synthetic checks (CLT assertion runner; not XCTest). No network or screen capture.")
+        print("PASS: 15 synthetic checks (CLT assertion runner; not XCTest). No network or screen capture.")
     }
 }

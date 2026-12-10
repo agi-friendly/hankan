@@ -7,10 +7,14 @@ import Translation
 final class AppleTranslationEngine: ObservableObject, TranslationEngine {
     typealias AvailabilityCheck = (TranslationLanguage, TranslationLanguage) async -> LanguageAvailability.Status
     private let availability: AvailabilityCheck
-    init(availability: @escaping AvailabilityCheck = { source, target in
+    private let allowLanguageDownload: Bool
+    init(allowLanguageDownload: Bool = true, availability: @escaping AvailabilityCheck = { source, target in
         await LanguageAvailability().status(from: Locale.Language(identifier: source.code),
                                             to: Locale.Language(identifier: target.code))
-    }) { self.availability = availability }
+    }) {
+        self.availability = availability
+        self.allowLanguageDownload = allowLanguageDownload
+    }
 
     struct Request: Identifiable {
         let id: UUID
@@ -38,6 +42,7 @@ final class AppleTranslationEngine: ObservableObject, TranslationEngine {
         let status = await availability(from, to)
         try Task.checkCancellation()
         guard status != .unsupported else { throw AppleEngineError.unsupported }
+        guard status == .installed || allowLanguageDownload else { throw AppleEngineError.declined }
         let id = UUID()
         return try await withTaskCancellationHandler {
             try await withCheckedThrowingContinuation { continuation in

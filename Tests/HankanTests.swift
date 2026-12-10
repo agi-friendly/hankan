@@ -8,6 +8,51 @@ import SwiftUI
 #endif
 
 final class HankanTests: XCTestCase {
+    func testLiveTranslationRejectsLateResultsAndKeepsExactMatches() throws {
+        var state = LiveTranslationState()
+        let paragraph = OverlayParagraph(id: 0, source: "The first message.", sourceLanguage: .english,
+                                         bounds: .zero, lineBounds: [])
+        let first = try XCTUnwrap(state.observe([paragraph.source]))
+        XCTAssertNil(state.observe([paragraph.source]))
+        let second = try XCTUnwrap(state.observe(["The new message."]))
+        XCTAssertFalse(state.isCurrent(first))
+        XCTAssertTrue(state.isCurrent(second))
+        state.remember("late", paragraph: paragraph, generation: first)
+        XCTAssertNil(state.cached(paragraph))
+        state.remember("current", paragraph: paragraph, generation: second)
+        XCTAssertEqual(state.cached(paragraph), "current")
+        let otherLanguage = OverlayParagraph(id: 0, source: paragraph.source, sourceLanguage: .japanese,
+                                             bounds: .zero, lineBounds: [])
+        XCTAssertNil(state.cached(otherLanguage))
+        state.stop()
+        XCTAssertFalse(state.isCurrent(second))
+        state.remember("after stop", paragraph: paragraph, generation: second)
+        XCTAssertNil(state.cached(paragraph))
+        XCTAssertNil(state.observe(["after stop"]))
+    }
+
+    func testLiveRegionKeepsSecondaryDisplayCoordinatesAndRetinaScaleSeparate() {
+        let region = LiveRegion(displayID: 42, displayFrame: CGRect(x: -1440, y: 220, width: 1440, height: 900),
+                                selection: CGRect(x: 40, y: 60, width: 100, height: 50), pixelScale: 2)
+        XCTAssertEqual(region.displayID, 42)
+        XCTAssertEqual(region.sourceRect, CGRect(x: 40, y: 790, width: 100, height: 50))
+        XCTAssertEqual(region.desktopRect, CGRect(x: -1400, y: 280, width: 100, height: 50))
+        XCTAssertEqual(region.pixelSize, CGSize(width: 200, height: 100))
+    }
+
+    @MainActor
+    func testLiveAppleEngineDoesNotRequestUninstalledLanguagePack() async {
+        let engine = AppleTranslationEngine(allowLanguageDownload: false, availability: { _, _ in .supported })
+        do {
+            _ = try await engine.translate("A new sentence.", from: .english, to: .korean)
+            XCTFail("Expected missing language pack to be skipped")
+        } catch {
+            XCTAssertNil(engine.request)
+            XCTAssertNil(engine.configuration)
+            XCTAssertFalse(engine.preparingLanguages)
+        }
+    }
+
     func testResultVersionsAndFallback() {
         let document = RecognizedDocument(version: UUID(), blocks: [
             RecognizedBlock(id: 0, source: "source", bounds: .zero),

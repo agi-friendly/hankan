@@ -2,6 +2,7 @@ import AppKit
 import ScreenCaptureKit
 
 struct FrozenDisplay {
+    let displayID: CGDirectDisplayID
     let screen: NSScreen
     let image: CGImage
 }
@@ -37,7 +38,7 @@ enum ScreenCapture {
             config.height = Int(screen.frame.height * screen.backingScaleFactor)
             config.showsCursor = false
             let image = try await SCScreenshotManager.captureImage(contentFilter: filter, configuration: config)
-            result.append(FrozenDisplay(screen: screen, image: image))
+            result.append(FrozenDisplay(displayID: display.displayID, screen: screen, image: image))
         }
         guard !result.isEmpty else { throw CaptureError.noDisplay }
         return result

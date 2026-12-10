@@ -19,6 +19,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     private var copyButton: NSButton!
     private var cancelButton: NSButton!
     private var globalHotKey: GlobalHotKey?
+    private var live: LiveTranslation?
     private var currentAnalysis: OverlayAnalysis?
     private var currentResults: TranslationResults?
     private var currentSettings = TranslationSettings.load()
@@ -94,7 +95,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
         statusItem.button?.image = NSImage(systemSymbolName: "viewfinder", accessibilityDescription: "한칸")
         let trayMenu = NSMenu()
-        for (name, action) in [("영역 번역…", #selector(beginCapture)), ("결과 창 열기", #selector(showWindow))] {
+        for (name, action) in [("영역 번역…", #selector(beginCapture)),
+                               ("실시간 영역 번역 (실험)…", #selector(beginLiveCapture)),
+                               ("실시간 번역 중지", #selector(stopLive)),
+                               ("결과 창 열기", #selector(showWindow))] {
             let item = NSMenuItem(title: name, action: action, keyEquivalent: "")
             item.target = self
             trayMenu.addItem(item)
@@ -210,6 +214,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     }
 
     @objc func showWindow() {
+        stopLive()
         if !overlayWindows.isEmpty {
             runID = UUID()
             job?.cancel()
@@ -257,7 +262,35 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         busy(false, message: "취소했어. 다시 영역을 선택할 수 있어.")
         showWindow()
     }
-    @objc func beginCapture() {
+    @objc func beginCapture() { selectRegion(liveMode: false) }
+    @objc private func beginLiveCapture() { selectRegion(liveMode: true) }
+
+    @objc private func stopLive() { endLive(message: nil) }
+
+    private func endLive(message: String?) {
+        guard let live else { return }
+        self.live = nil
+        live.stop()
+        busy(false, message: message ?? "실시간 번역을 중지했어.")
+    }
+
+    private func startLive(selection: NSRect, display: FrozenDisplay) {
+        job?.cancel()
+        job = nil
+        runID = UUID()
+        clearOverlays()
+        let region = LiveRegion(displayID: display.displayID, displayFrame: display.screen.frame,
+                                selection: selection, pixelScale: display.screen.backingScaleFactor)
+        let session = LiveTranslation(region: region, screen: display.screen,
+                                      target: TranslationSettings.load().targetLanguage)
+        live = session
+        session.onStop = { [weak self] message in self?.endLive(message: message) }
+        busy(false, message: "실시간 번역은 메뉴 막대나 번역 창에서 중지할 수 있어.")
+        session.start()
+    }
+
+    private func selectRegion(liveMode: Bool) {
+        stopLive()
         runID = UUID()
         let id = runID
         job?.cancel()
@@ -282,8 +315,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
                     overlay.acceptsMouseMovedEvents = true
                     view.onSelect = { [weak self, weak overlay] image, selection in
                         guard let self = self, let overlay = overlay else { return }
-                        self.startOverlay(selectedImage: image, frozenImage: display.image,
-                                          selection: selection, in: overlay)
+                        if liveMode { self.startLive(selection: selection, display: display) }
+                        else {
+                            self.startOverlay(selectedImage: image, frozenImage: display.image,
+                                              selection: selection, in: overlay)
+                        }
                     }
                     view.onCancel = { [weak self] in self?.finishOverlay() }
                     overlayWindows.append(overlay)
@@ -509,6 +545,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         overlayWindows.first?.makeKeyAndOrderFront(nil)
     }
     func applicationWillTerminate(_ notification: Notification) {
+        stopLive()
         globalHotKey?.unregister()
         job?.cancel()
         clearOverlays()
