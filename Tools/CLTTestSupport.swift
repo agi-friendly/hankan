@@ -32,6 +32,8 @@ struct CLTTests {
         let tests = HankanTests()
         try tests.testLiveTranslationRejectsLateResultsAndKeepsExactMatches()
         tests.testLiveRegionKeepsSecondaryDisplayCoordinatesAndRetinaScaleSeparate()
+        tests.testLiveDragClampsToDisplayAndResizeKeepsTopLeft()
+        try tests.testLiveAreaChangeRejectsOldResultButKeepsExactCache()
         await tests.testLiveAppleEngineDoesNotRequestUninstalledLanguagePack()
         print("CHECK results", terminator: "\n"); fflush(stdout)
         tests.testResultVersionsAndFallback()
@@ -52,6 +54,6 @@ struct CLTTests {
         try fixtures.testManifestImagesAndExpectationsLoadFromTestResources()
         try fixtures.testSpeedFixtureHasExactlyTwelveEnglishParagraphs()
         try fixtures.testInlineLinkPolicyAndFixedOverflowInputLoad()
-        print("PASS: 15 synthetic checks (CLT assertion runner; not XCTest). No network or screen capture.")
+        print("PASS: 17 synthetic checks (CLT assertion runner; not XCTest). No network or screen capture.")
     }
 }

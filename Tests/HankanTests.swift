@@ -31,6 +31,40 @@ final class HankanTests: XCTestCase {
         XCTAssertNil(state.observe(["after stop"]))
     }
 
+    func testLiveDragClampsToDisplayAndResizeKeepsTopLeft() {
+        let region = LiveRegion(displayID: 42, displayFrame: CGRect(x: -1000, y: 200, width: 1000, height: 800),
+                                selection: CGRect(x: 100, y: 200, width: 250, height: 150), pixelScale: 2)
+        let moved = region.adjusted(.move, dx: 2000, dy: -2000)
+        XCTAssertEqual(moved.selection, CGRect(x: 750, y: 0, width: 250, height: 150))
+        XCTAssertEqual(moved.sourceRect, CGRect(x: 750, y: 650, width: 250, height: 150))
+        let grown = region.adjusted(.resize, dx: 30, dy: -40)
+        XCTAssertEqual(grown.selection, CGRect(x: 100, y: 160, width: 280, height: 190))
+        XCTAssertEqual(grown.sourceRect.origin, region.sourceRect.origin)
+        let tiny = region.adjusted(.resize, dx: -1000, dy: 1000)
+        XCTAssertEqual(tiny.selection.size, CGSize(width: 8, height: 8))
+        XCTAssertFalse(tiny.gripFrames.contains { $0.contains(CGPoint(x: tiny.desktopRect.midX, y: tiny.desktopRect.midY)) })
+        XCTAssertEqual(region.adjusted(.resize, dx: 2000, dy: -2000).selection,
+                       CGRect(x: 100, y: 0, width: 900, height: 350))
+        let center = CGPoint(x: region.desktopRect.midX, y: region.desktopRect.midY)
+        XCTAssertFalse(region.gripFrames.contains { $0.contains(center) })
+        XCTAssertEqual(region.gripFrames.count, 5)
+    }
+
+    func testLiveAreaChangeRejectsOldResultButKeepsExactCache() throws {
+        let paragraph = OverlayParagraph(id: 0, source: "The first message.", sourceLanguage: .english,
+                                         bounds: .zero, lineBounds: [])
+        var state = LiveTranslationState()
+        let first = try XCTUnwrap(state.observe([paragraph.source]))
+        state.remember("saved", paragraph: paragraph, generation: first)
+        state.invalidateArea()
+        XCTAssertFalse(state.isCurrent(first))
+        state.remember("stale", paragraph: paragraph, generation: first)
+        XCTAssertEqual(state.cached(paragraph), "saved")
+        let after = try XCTUnwrap(state.observe([paragraph.source]))
+        XCTAssertTrue(state.isCurrent(after))
+        XCTAssertFalse(first == after)
+    }
+
     func testLiveRegionKeepsSecondaryDisplayCoordinatesAndRetinaScaleSeparate() {
         let region = LiveRegion(displayID: 42, displayFrame: CGRect(x: -1440, y: 220, width: 1440, height: 900),
                                 selection: CGRect(x: 40, y: 60, width: 100, height: 50), pixelScale: 2)
